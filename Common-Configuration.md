@@ -61,3 +61,5 @@ For those using the [developer setup](https://github.com/synthetichealth/synthea
 ### Other Settings
 
 Synthea<sup>TM</sup> contains a number of configurable options relating to the world, human vital signs, risk levels, etc. These have been pre-seeded with values based on US and Massachusetts data, with citations for these values where possible. See [Default Demographic Data](https://github.com/synthetichealth/synthea/wiki/Default-Demographic-Data). Users generally will not want to modify these unless trying to simulate a specific result or trying to adapt Synthea<sup>TM</sup> to another geographic or geopolitical location (in which case they should see the series of wiki pages under `Other Areas` starting with [Demographics for Other Areas](https://github.com/synthetichealth/synthea/wiki/Demographics-for-Other-Areas).
+
+**[Next: Embedding](https://github.com/synthetichealth/synthea/wiki/Embedding)**

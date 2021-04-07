@@ -85,7 +85,7 @@ Column Header | Description
 
 The following columns in each row should sum to `1.0`
 * Gender: `TOT_MALE`,`TOT_FEMALE`
-* Race: `WHITE`,`HISPANIC`,`BLACK`,`ASIAN`,`NATIVE`,`OTHER`
+* Race: `WHITE`,`BLACK`,`ASIAN`,`NATIVE`,`OTHER`
 * Age: `1`,`2`,`3`,`4`,`5`,`6`,`7`,`8`,`9`,`10`,`11`,`12`,`13`,`14`,`15`,`16`,`17`,`18`
 * Income: `00..10`,`10..15`,`15..25`,`25..35`,`35..50`,`50..75`,`75..100`,`100..150`,`150..200`,`200..999`
 * Education: `LESS_THAN_HS`,`HS_DEGREE`,`SOME_COLLEGE`,`BS_DEGREE`

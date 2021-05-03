@@ -16,7 +16,7 @@
 - [[Contributing]]
   - [[Adding a Module]]
 - [[Module Gallery]]
-- [[Module Companion Guides]]
+- :new: [[Module Companion Guides]]
 - [[Health Record Editors]]
 - [[Architecture]]
 - [[Generic Module Framework]]

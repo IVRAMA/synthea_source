@@ -103,6 +103,12 @@ Data Dictionary information for each CSV table follows below.
 
 | | Column Name | Data Type | Required? | Description |
 |-|-------------|-----------|-----------|-------------|
+| :key: | Id | UUID | `true` | Primary Key. Unique Identifier of the claim transaction. |
+| :old_key: | Claim ID | UUID | `true` | Foreign key to the Claim. |
+| | Charge ID | Numeric | `true` | Charge ID. |
+| :old_key: | Patient ID | UUID | `true` | Foreign key to the Patient. |
+| | Type | String | `true` | `CHARGE`: original line item. `PAYMENT`: payment made against a charge by an insurance company (aka Payer) or patient. `ADJUSTMENT`: change in the charge without a payment, made by an insurance company. `TRANSFERIN` and `TRANSFEROUT`: transfer of the balance from one insurance company to another, or to a patient. |
+
 
 # Conditions
 | | Column Name | Data Type | Required? | Description |

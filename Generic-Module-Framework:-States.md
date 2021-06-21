@@ -403,9 +403,24 @@ Although the generic module framework supports a distinction between an allergy'
 | Attribute | Type | Description |
 |:----------|:-----|:------------|
 | `type` | `string` | Must be `"AllergyOnset"`. |
+| `allergy_type` | `string` | Must be either `allergy` or `intolerance`. |
+| `category` | `string` | Choice between `medication`, `food`, or `environment`. |
 | `target_encounter` | `string` | A `"State_Name"` referencing a<br/>future or concurrent `Encounter` state. |
 | `assign_to_attribute` | `string` | **(optional)** The name of the `"attribute"` to assign this state to. |
 | `codes` | `[]` | One or more codes that describe the Allergy. Must be valid [SNOMED codes](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-Basics#snomed-codes). |
+| `reactions` | `[]` | One or more reactions that describe the reaction to the Allergy. |
+
+`reactions`:
+| Attribute | Type | Description |
+|:----------|:-----|:------------|
+| `reaction` | `{}` | Must be valid [SNOMED code](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-Basics#snomed-codes). |
+| `possible_severities` | `[]` | Distribution of possible severities. |
+
+`possible_severities`:
+| Attribute | Type | Description |
+|:----------|:-----|:------------|
+| `level` | `string` | Choice between `none`, `mild`, or `severe`. |
+| `value` | `numeric` | Probability of severity (number between `0.0 - `1.0`). |
 
 ### Example
 
@@ -414,6 +429,8 @@ The following is an example of an `AllergyOnset` that should be diagnosed at the
 ```json
 "Peanut_allergy": {
   "type": "AllergyOnset",
+  "allergy_type": "allergy",
+  "category": "food",
   "target_encounter": "ED_Visit",
   "codes": [
     {

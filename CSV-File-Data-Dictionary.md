@@ -132,7 +132,7 @@ Data Dictionary information for each CSV table follows below.
 | | Outstanding | Numeric | `false` | Dollar amount left unpaid after this transaction was applied. |
 | :old_key: | Appointment ID | UUID | `false` | Foreign key to the Encounter. |
 | | Line Note | String | `false` | Note. |
-| :old_key: | Patient Insurance ID | UUID | `false` | Foreign key to the Patient. Should be patient insurance member ID. |
+| :old_key: | Patient Insurance ID | UUID | `false` | Foreign key to the Payer Transitions table member ID. |
 | | Fee Schedule ID | Numeric | `false` | Fixed to `1`. |
 | :old_key: | Provider ID | UUID | `true` | Foreign key to the Provider. |
 | :old_key: | Supervising Provider ID | UUID | `false` | Foreign key to the supervising Provider. |

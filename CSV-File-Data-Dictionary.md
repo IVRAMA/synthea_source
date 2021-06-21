@@ -6,11 +6,6 @@ To export CSV, edit `./src/main/resources/synthea.properties` and change this se
 exporter.csv.export = true
 ```
 
-Note that you should build again.
-```
-./gradlew build check test
-```
-
 After running Synthea, the CSV exporter will create these files:
 
 | File | Description |
@@ -77,6 +72,37 @@ Data Dictionary information for each CSV table follows below.
 
 | | Column Name | Data Type | Required? | Description |
 |-|-------------|-----------|-----------|-------------|
+| :key: | Id | UUID | `true` | Primary Key. Unique Identifier of the claim. |
+| :old_key: | Patient ID | UUID | `true` | Foreign key to the Patient. |
+| :old_key: | Provider ID | UUID | `true` | Foreign key to the Provider. |
+| :old_key: | Primary Patient Insurance ID | UUID | `false` | Foreign key to the primary Payer. |
+| :old_key: | Secondary Patient Insurance ID | UUID | `false` | Foreign key to the second Payer. |
+| | Department ID | Numeric | `true` | Placeholder for department. |
+| | Patient Department ID | Numeric | `true` | Placeholder for patient department. |
+| | Diagnosis1 | String | `false` | SNOMED-CT code corresponding to a diagnosis related to the claim. |
+| | Diagnosis2 | String | `false` | SNOMED-CT code corresponding to a diagnosis related to the claim. |
+| | Diagnosis3 | String | `false` | SNOMED-CT code corresponding to a diagnosis related to the claim. |
+| | Diagnosis4 | String | `false` | SNOMED-CT code corresponding to a diagnosis related to the claim. |
+| | Diagnosis5 | String | `false` | SNOMED-CT code corresponding to a diagnosis related to the claim. |
+| | Diagnosis6 | String | `false` | SNOMED-CT code corresponding to a diagnosis related to the claim. |
+| | Diagnosis7 | String | `false` | SNOMED-CT code corresponding to a diagnosis related to the claim. |
+| | Diagnosis8 | String | `false` | SNOMED-CT code corresponding to a diagnosis related to the claim. |
+| :old_key: | Referring Provider ID | UUID | `false` | Foreign key to the Provider who made the referral. |
+| :old_key: | Appointment ID | UUID | `false` | Foreign key to the Encounter. |
+| | Current Illness Date | Date (`YYYY-MM-DD`) | `true` | The date the patient experienced symptoms. |
+| | Service Date | Date (`YYYY-MM-DD`) | `true` | The date of the services on the claim. |
+| :old_key: | Supervising Provider ID | UUID | `false` | Foreign key to the supervising Provider. |
+| | Status1 | String | `false` | Status of the claim from the Primary Insurance. `BILLED` or `CLOSED`. |
+| | Status2 | String | `false` | Status of the claim from the Secondary Insurance. `BILLED` or `CLOSED`. |
+| | StatusP | String | `false` | Status of the claim from the Patient. `BILLED` or `CLOSED`. |
+| | Outstanding1 | Numeric | `false` | Total amount of money owed by Primary Insurance. |
+| | Outstanding1 | Numeric | `false` | Total amount of money owed by Secondary Insurance. |
+| | OutstandingP | Numeric | `false` | Total amount of money owed by Patient. |
+| | LastBilledDate1 | Date (`YYYY-MM-DD`) | `false` | Date the claim was sent to Primary Insurance. |
+| | LastBilledDate2 | Date (`YYYY-MM-DD`) | `false` | Date the claim was sent to Secondary Insurance. |
+| | LastBilledDateP | Date (`YYYY-MM-DD`) | `false` | Date the claim was sent to the Patient. |
+| | HealthcareClaimTypeID1 | Numeric | `false` | Type of claim: `1` is professional, `2` is institutional. |
+| | HealthcareClaimTypeID2 | Numeric | `false` | Type of claim: `1` is professional, `2` is institutional. |
 
 # Conditions
 | | Column Name | Data Type | Required? | Description |

@@ -419,8 +419,8 @@ Although the generic module framework supports a distinction between an allergy'
 `possible_severities`:
 | Attribute | Type | Description |
 |:----------|:-----|:------------|
-| `level` | `string` | Choice between `none`, `mild`, or `severe`. |
-| `value` | `numeric` | Probability of severity (number between `0.0 - `1.0`). |
+| `level` | `string` | Choice between `none`, `mild`, `moderate`, or `severe`. |
+| `value` | `numeric` | Probability of severity (number between `0.0 - 1.0`). |
 
 ### Example
 
@@ -438,7 +438,16 @@ The following is an example of an `AllergyOnset` that should be diagnosed at the
     "code": "91935009",
     "display": "Allergy to peanuts"
     }
-  ]
+  ],
+  "reactions": [
+    {
+      "reaction": {"system":  "SNOMED-CT", "code": "49727002", "display":  "Cough (finding)"},
+      "possible_severities": [
+         {"level":  "mild", "value": 0.21},
+         {"level":  "none", "value":  0.79}
+      ]
+    }
+ ...
 }
 ```
 

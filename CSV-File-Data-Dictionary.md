@@ -17,6 +17,8 @@ After running Synthea, the CSV exporter will create these files:
 |------|-------------|
 | [`allergies.csv`](#allergies) | Patient allergy data. |
 | [`careplans.csv`](#careplans) | Patient care plan data, including goals. |
+| [`claims.csv`](#claims) | Patient claim data. |
+| [`claims_transactions.csv`](#claims-transactions) | Transactions per line item per claim. |
 | [`conditions.csv`](#conditions) | Patient conditions or diagnoses. |
 | [`devices.csv`](#devices) | Patient-affixed permanent and semi-permanent devices. |
 | [`encounters.csv`](#encounters) | Patient encounter data. |
@@ -57,6 +59,16 @@ Data Dictionary information for each CSV table follows below.
 | | Description | String | `true` | Description of the care plan. |
 | | ReasonCode | String | `true` | Diagnosis code from SNOMED-CT that this care plan addresses. |
 | | ReasonDescription | String | `true` | Description of the reason code. |
+
+# Claims
+
+| | Column Name | Data Type | Required? | Description |
+|-|-------------|-----------|-----------|-------------|
+
+# Claims Transactions
+
+| | Column Name | Data Type | Required? | Description |
+|-|-------------|-----------|-----------|-------------|
 
 # Conditions
 | | Column Name | Data Type | Required? | Description |

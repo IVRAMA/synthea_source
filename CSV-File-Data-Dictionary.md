@@ -67,11 +67,6 @@ Data Dictionary information for each CSV table follows below.
 
 | | Column Name | Data Type | Required? | Description |
 |-|-------------|-----------|-----------|-------------|
-
-# Claims Transactions
-
-| | Column Name | Data Type | Required? | Description |
-|-|-------------|-----------|-----------|-------------|
 | :key: | Id | UUID | `true` | Primary Key. Unique Identifier of the claim. |
 | :old_key: | Patient ID | UUID | `true` | Foreign key to the Patient. |
 | :old_key: | Provider ID | UUID | `true` | Foreign key to the Provider. |
@@ -103,6 +98,11 @@ Data Dictionary information for each CSV table follows below.
 | | LastBilledDateP | Date (`YYYY-MM-DD`) | `false` | Date the claim was sent to the Patient. |
 | | HealthcareClaimTypeID1 | Numeric | `false` | Type of claim: `1` is professional, `2` is institutional. |
 | | HealthcareClaimTypeID2 | Numeric | `false` | Type of claim: `1` is professional, `2` is institutional. |
+
+# Claims Transactions
+
+| | Column Name | Data Type | Required? | Description |
+|-|-------------|-----------|-----------|-------------|
 
 # Conditions
 | | Column Name | Data Type | Required? | Description |

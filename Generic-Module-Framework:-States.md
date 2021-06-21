@@ -1368,7 +1368,7 @@ The `SetAttribute` state type sets a specified attribute on the patient entity. 
 | `valueCode` | `{}` | **(choice)** Assign a code to the attribute. |
 | `range` | `{}` | **(choice)** Assign a value from the given `range` to the attribute. |
 | `expression` | `string` | **(choice)** Evaluate the given expression on the patient. |
-| `seriesData` & `period` | `string` & `integer` | **(choice)** Space (` `) separate list of numbers to assign to a time series within a given `period` (in seconds). |
+| `seriesData` & `period` | `string` & `integer` | **(choice)** Space (`" "`) separated-list of numbers to assign to a time series within a given `period` (in seconds). |
 
 ### Examples
 

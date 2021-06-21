@@ -64,7 +64,6 @@ Data Dictionary information for each CSV table follows below.
 | | ReasonDescription | String | `true` | Description of the reason code. |
 
 # Claims
-
 | | Column Name | Data Type | Required? | Description |
 |-|-------------|-----------|-----------|-------------|
 | :key: | Id | UUID | `true` | Primary Key. Unique Identifier of the claim. |
@@ -100,7 +99,6 @@ Data Dictionary information for each CSV table follows below.
 | | HealthcareClaimTypeID2 | Numeric | `false` | Type of claim: `1` is professional, `2` is institutional. |
 
 # Claims Transactions
-
 | | Column Name | Data Type | Required? | Description |
 |-|-------------|-----------|-----------|-------------|
 | :key: | Id | UUID | `true` | Primary Key. Unique Identifier of the claim transaction. |
@@ -281,10 +279,13 @@ Data Dictionary information for each CSV table follows below.
 | | Column Name | Data Type | Required? | Description |
 |-|-------------|-----------|-----------|-------------|
 | :old_key: | Patient | UUID | `true` | Foreign key to the Patient. |
+| | Member ID | UUID | `false` | Member ID for the Insurance Plan. |
 | | Start_Year | Date (`YYYY`) | `true` | The year the coverage started (inclusive). |
 | | End_Year | Date (`YYYY`) | `true` | The year the coverage ended (inclusive). |
 | :old_key: | Payer | UUID | `true` | Foreign key to the Payer. |
+| :old_key: | Secondary Payer | UUID | `false` | Foreign key to the Secondary Payer. |
 | | Ownership | String | `false` | The owner of the insurance policy. Legal values: `Guardian`, `Self`, `Spouse`. |
+| | Owner Name | String | `false` | The name of the insurance policy owner. |
 
 # Payers
 | | Column Name | Data Type | Required? | Description |

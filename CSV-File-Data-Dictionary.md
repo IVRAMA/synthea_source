@@ -84,8 +84,8 @@ Data Dictionary information for each CSV table follows below.
 | | Diagnosis8 | String | `false` | SNOMED-CT code corresponding to a diagnosis related to the claim. |
 | :old_key: | Referring Provider ID | UUID | `false` | Foreign key to the Provider who made the referral. |
 | :old_key: | Appointment ID | UUID | `false` | Foreign key to the Encounter. |
-| | Current Illness Date | Date (`YYYY-MM-DD`) | `true` | The date the patient experienced symptoms. |
-| | Service Date | Date (`YYYY-MM-DD`) | `true` | The date of the services on the claim. |
+| | Current Illness Date | Date (`yyyy-MM-dd'T'HH:mm'Z'`) | `true` | The date the patient experienced symptoms. |
+| | Service Date | Date (`yyyy-MM-dd'T'HH:mm'Z'`) | `true` | The date of the services on the claim. |
 | :old_key: | Supervising Provider ID | UUID | `false` | Foreign key to the supervising Provider. |
 | | Status1 | String | `false` | Status of the claim from the Primary Insurance. `BILLED` or `CLOSED`. |
 | | Status2 | String | `false` | Status of the claim from the Secondary Insurance. `BILLED` or `CLOSED`. |
@@ -93,9 +93,9 @@ Data Dictionary information for each CSV table follows below.
 | | Outstanding1 | Numeric | `false` | Total amount of money owed by Primary Insurance. |
 | | Outstanding1 | Numeric | `false` | Total amount of money owed by Secondary Insurance. |
 | | OutstandingP | Numeric | `false` | Total amount of money owed by Patient. |
-| | LastBilledDate1 | Date (`YYYY-MM-DD`) | `false` | Date the claim was sent to Primary Insurance. |
-| | LastBilledDate2 | Date (`YYYY-MM-DD`) | `false` | Date the claim was sent to Secondary Insurance. |
-| | LastBilledDateP | Date (`YYYY-MM-DD`) | `false` | Date the claim was sent to the Patient. |
+| | LastBilledDate1 | Date (`yyyy-MM-dd'T'HH:mm'Z'`) | `false` | Date the claim was sent to Primary Insurance. |
+| | LastBilledDate2 | Date (`yyyy-MM-dd'T'HH:mm'Z'`) | `false` | Date the claim was sent to Secondary Insurance. |
+| | LastBilledDateP | Date (`yyyy-MM-dd'T'HH:mm'Z'`) | `false` | Date the claim was sent to the Patient. |
 | | HealthcareClaimTypeID1 | Numeric | `false` | Type of claim: `1` is professional, `2` is institutional. |
 | | HealthcareClaimTypeID2 | Numeric | `false` | Type of claim: `1` is professional, `2` is institutional. |
 
@@ -108,7 +108,34 @@ Data Dictionary information for each CSV table follows below.
 | | Charge ID | Numeric | `true` | Charge ID. |
 | :old_key: | Patient ID | UUID | `true` | Foreign key to the Patient. |
 | | Type | String | `true` | `CHARGE`: original line item. `PAYMENT`: payment made against a charge by an insurance company (aka Payer) or patient. `ADJUSTMENT`: change in the charge without a payment, made by an insurance company. `TRANSFERIN` and `TRANSFEROUT`: transfer of the balance from one insurance company to another, or to a patient. |
-
+| | Amount | Numeric | `false` | Dollar amount for a `CHARGE` or `TRANSFERIN`. |
+| | Method | String | `false` | Payment made by `CASH`, `CHECK`, `ECHECK`, `COPAY`, `SYSTEM` (adjustments without payment), or `CC` (credit card). |
+| | From Date | Date (`yyyy-MM-dd'T'HH:mm'Z'`) | `false` | Transaction start date. |
+| | To Date | Date (`yyyy-MM-dd'T'HH:mm'Z'`) | `false` | Transaction end date. |
+| :old_key: | Place of Service | UUID | `true` | Foreign key to the Organization. |
+| | Procedure Code | String | `true` | SNOMED-CT or other code (e.g. CVX for Vaccines) for the service. |
+| | Modifier1 | String | `false` | Unused. Modifier on procedure code. |
+| | Modifier2 | String | `false` | Unused. Modifier on procedure code. |
+| | DiagnosisRef1 | Numeric | `false` | Number indicating which diagnosis code from the claim applies to this transaction, 1-8 are valid options. |
+| | DiagnosisRef2 | Numeric | `false` | Number indicating which diagnosis code from the claim applies to this transaction, 1-8 are valid options. |
+| | DiagnosisRef3 | Numeric | `false` | Number indicating which diagnosis code from the claim applies to this transaction, 1-8 are valid options. |
+| | DiagnosisRef4 | Numeric | `false` | Number indicating which diagnosis code from the claim applies to this transaction, 1-8 are valid options. |
+| | Units | Numeric | `false` | Number of units of the service. |
+| | Department ID | Numeric | `false` | Placeholder for department. |
+| | Notes | String | `false` | Description of the service or transaction. |
+| | Unit Amount | Numeric | `false` | Cost per unit. |
+| | Transfer Out ID | Numeric | `false` | If the transaction is a `TRANSFERIN`, the Charge ID of the corresponding `TRANSFEROUT` row. |
+| | Transfer Type | String | `false` | `1` if transferred to the primary insurance, `2` if transferred to the secondary insurance, or `p` if transferred to the patient. |
+| | Payments | Numeric | `false` | Dollar amount of a payment for a `PAYMENT` row. |
+| | Adjustments | Numeric | `false` | Dollar amount of an adjustment for an `ADJUSTMENTS` row. |
+| | Transfers | Numeric | `false` | Dollar amount of a transfer for a `TRANSFERIN` or `TRANSFEROUT` row. |
+| | Outstanding | Numeric | `false` | Dollar amount left unpaid after this transaction was applied. |
+| :old_key: | Appointment ID | UUID | `false` | Foreign key to the Encounter. |
+| | Line Note | String | `false` | Note. |
+| :old_key: | Patient Insurance ID | UUID | `false` | Foreign key to the Patient. Should be patient insurance member ID. |
+| | Fee Schedule ID | Numeric | `false` | Fixed to `1`. |
+| :old_key: | Provider ID | UUID | `true` | Foreign key to the Provider. |
+| :old_key: | Supervising Provider ID | UUID | `false` | Foreign key to the supervising Provider. |
 
 # Conditions
 | | Column Name | Data Type | Required? | Description |

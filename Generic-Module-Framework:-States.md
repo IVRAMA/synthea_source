@@ -1364,7 +1364,11 @@ The `SetAttribute` state type sets a specified attribute on the patient entity. 
 |:----------|:-----|:------------|
 | `type` | `string` | Must be `"SetAttribute"`. |
 | `attribute` | `string` | The name of the [attribute](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-Basics#attributes) being set. |
-| `value` | `numeric`, `boolean`, or `string` | **(optional)** The value of the attribute. If not provided, `value` is set to `null`. |
+| `value` | `numeric`, `boolean`, or `string` | **(choice)** The value of the attribute. If not provided, `value` is set to `null`. |
+| `valueCode` | `{}` | **(choice)** Assign a code to the attribute. |
+| `range` | `{}` | **(choice)** Assign a value from the given `range` to the attribute. |
+| `expression` | `string` | **(choice)** Evaluate the given expression on the patient. |
+| `seriesData` & `period` | `string` & `integer` | **(choice)** Space (` `) separate list of numbers to assign to a time series within a given `period` (in seconds). |
 
 ### Examples
 

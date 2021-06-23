@@ -397,7 +397,7 @@ If the AllergyOnset state's `target_encounter` is set to the name of a future en
  
 ### Allergy Reactions
 
-The `AllergyOnset` state supports defining `reactions`. A reaction is the symptom along with a severity level for that particular symptom. Reactions and their severity can be chosen by a random weighted selection. 
+The `AllergyOnset` state supports defining `reactions`. A reaction is the symptom along with a severity level for that particular symptom. Reactions and their severity can be chosen by a random weighted selection. Each reaction has `possible_severities`. These contain a `level` and `value`. If the selected level is `none`, that represents the case where the reaction does not happen for the individual.
 
 ### Supported Properties
 
@@ -409,7 +409,7 @@ The `AllergyOnset` state supports defining `reactions`. A reaction is the sympto
 | `target_encounter` | `string` | A `"State_Name"` referencing a<br/>future or concurrent `Encounter` state. |
 | `assign_to_attribute` | `string` | **(optional)** The name of the `"attribute"` to assign this state to. |
 | `codes` | `[]` | One or more codes that describe the Allergy. Must be valid [SNOMED codes](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-Basics#snomed-codes). |
-| `reactions` | `[]` | One or more reactions that describe the reaction to the Allergy. |
+| `reactions` | `[]` | **(optional)** One or more reactions that describe the reaction to the Allergy. |
 
 `reactions`:
 | Attribute | Type | Description |

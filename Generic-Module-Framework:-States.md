@@ -393,10 +393,11 @@ The following is an example of a `ConditionEnd` state that ends a condition by t
 
 The `AllergyOnset` state type indicates a point in the module where the patient acquires an allergy.  This is _not_ necessarily the same as when the allergy is diagnosed and recorded in the patient's record.  In fact, it is possible for an allergy to onset but never be discovered.
 
-If the AllergyOnset state's `target_encounter` is set to the name of a future encounter, then the allergy will only be diagnosed when that future encounter occurs. 
-### Future Implementation Considerations
+If the AllergyOnset state's `target_encounter` is set to the name of a future encounter, then the allergy will only be diagnosed when that future encounter occurs.
+ 
+### Allergy Reactions
 
-Although the generic module framework supports a distinction between an allergy's onset date and diagnosis date, currently only the diagnosis date is recorded.  In the future, the `Synthea::Output::Record::condition` method should be updated to support an onset date.
+The `AllergyOnset` state supports defining `reactions`. A reaction is the symptom along with a severity level for that particular symptom. Reactions and their severity can be chosen by a random weighted selection. 
 
 ### Supported Properties
 

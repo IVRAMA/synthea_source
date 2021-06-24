@@ -394,6 +394,10 @@ The following is an example of a `ConditionEnd` state that ends a condition by t
 The `AllergyOnset` state type indicates a point in the module where the patient acquires an allergy.  This is _not_ necessarily the same as when the allergy is diagnosed and recorded in the patient's record.  In fact, it is possible for an allergy to onset but never be discovered.
 
 If the AllergyOnset state's `target_encounter` is set to the name of a future encounter, then the allergy will only be diagnosed when that future encounter occurs.
+
+### Allergy Codes
+
+It is best practice in Synthea to use substance codes for allergies / intolerances. Code systems such as SNOMED-CT offer codes for the allergy condition, such as "Allergy to peanuts: 91935009" as well as just the substance "Peanut (substance): 762952008". Module authors should use the latter type of code.
  
 ### Allergy Reactions
 
@@ -408,7 +412,7 @@ The `AllergyOnset` state supports defining `reactions`. A reaction is the sympto
 | `category` | `string` | Choice between `medication`, `food`, or `environment`. |
 | `target_encounter` | `string` | A `"State_Name"` referencing a<br/>future or concurrent `Encounter` state. |
 | `assign_to_attribute` | `string` | **(optional)** The name of the `"attribute"` to assign this state to. |
-| `codes` | `[]` | One or more codes that describe the Allergy. Must be valid [SNOMED codes](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-Basics#snomed-codes). |
+| `codes` | `[]` | One or more codes that describe the Allergy. Must be valid [SNOMED codes](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-Basics#snomed-codes) or [RxNorm codes](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-Basics#rxnorm-codes). |
 | `reactions` | `[]` | **(optional)** One or more reactions that describe the reaction to the Allergy. |
 
 `reactions`:
@@ -425,7 +429,7 @@ The `AllergyOnset` state supports defining `reactions`. A reaction is the sympto
 
 ### Example
 
-The following is an example of an `AllergyOnset` that should be diagnosed at the `"ED_Visit"` Encounter.
+The following is an example of an `AllergyOnset` that should be diagnosed at the `"ED_Visit"` Encounter. In this example, 21% of the individuals that pass through this state will have an allergy to peanuts with a mild cough as a reaction. The other 79% will have an allergy to peanuts with no reactions listed.
 
 ```json
 "Peanut_allergy": {
@@ -436,8 +440,8 @@ The following is an example of an `AllergyOnset` that should be diagnosed at the
   "codes": [
     {
     "system": "SNOMED-CT",
-    "code": "91935009",
-    "display": "Allergy to peanuts"
+    "code": "762952008",
+    "display": "Peanut (substance)"
     }
   ],
   "reactions": [

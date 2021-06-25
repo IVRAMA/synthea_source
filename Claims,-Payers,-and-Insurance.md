@@ -47,8 +47,6 @@ The keys fields in the payer file are `deductible`, `default_coinsurance`, `defa
 * `monthly_premium`: the monthly cost paid by the synthetic patient to maintain insurance coverage.
 * `ownership`: `Government` or `Private`.
 
-I have read criticisms that the financial model of Synthea is US-centric and doesn't allow for situations like Universal Health Care. This is false: simply remove all payers, then make a single `Government` payer named with `0` for the `deductible`, `default_coinsurance`, `default_copay`, and `monthly_premium`, and set the `default_coinsurance` to `1.0` (or 100%).
-
 Be sure to adjust insurance parameters in `synthea.properties` if required:
 
 ```properties
@@ -57,6 +55,27 @@ generate.payers.insurance_companies.default_file = payers/insurance_companies.cs
 generate.payers.insurance_companies.medicare = Medicare
 generate.payers.insurance_companies.medicaid = Medicaid
 generate.payers.insurance_companies.dual_eligible = Dual Eligible
+```
+
+### Payers: Universal Healthcare
+
+I have read criticisms that the financial model of Synthea is US-centric and doesn't allow for situations like Universal Health Care. This is false: simply remove all payers, then make a single `Government` payer named with `0` for the `deductible`, `default_coinsurance`, `default_copay`, and `monthly_premium`, and set the `default_coinsurance` to `1.0` (or 100%).
+
+### Payers: Haggling or "Adjustments" (Optional)
+
+In the real world United States, insurance companies or "payers" often haggle over what they pay, or refuse to pay, or will make an "adjustment" to a bill to account for what they are willing to pay.
+
+How or why this works is beyond the scope of this meager wiki page. However, you can enable the insurance companies in Synthea to engage in similar practices. This behavior is disabled by default -- you must explicitly enable it using the following `synthea.properties` configuration settings:
+
+```properties
+# Payer adjustment behavior
+# How payers adjust claims:
+#  none - the payer reimburses each claim by the full amount.
+#  fixed - the payer adjusts each claim by a fixed rate (set by adjustment_rate)
+#  random  - the payer adjusts each claim by a random rate (between zero and adjustment_rate).
+generate.payers.adjustment_behavior = none
+# Payer adjustment rate should be between zero and one (0.00 - 1.00), where 0.05 is 5%.
+generate.payers.adjustment_rate = 0.10
 ```
 
 ## Insurance Market

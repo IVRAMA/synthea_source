@@ -33,3 +33,6 @@ The randomly drawn (or default) cost is then adjusted, using geographic adjustme
 
 Costs may be paid by insurance or out of pocket, depending on the situation.
 
+## Payers
+
+In order for the costs to be covered, they need to be paid. This can be out of pocket expenses, but typically they are covered by a payer. Synthetic patients can purchase private insurance, or be covered by government/public insurance. The available payers are configurable in the [src/main/resources/payers/insurance_companies.csv](https://github.com/synthetichealth/synthea/blob/master/src/main/resources/payers/insurance_companies.csv) file.

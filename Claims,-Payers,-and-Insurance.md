@@ -111,3 +111,11 @@ Most people find the CSV exporter the easiest to use, but it is not an internati
 
 The CSV format contains [Claims](https://github.com/synthetichealth/synthea/wiki/CSV-File-Data-Dictionary#claims) and [Claims Transactions](https://github.com/synthetichealth/synthea/wiki/CSV-File-Data-Dictionary#claims-transactions) tables, where the `Claims` table includes overall claim information for each encounter, and the `Claims Transactions` table includes data for each transaction for each line item (in other words, each financial action related to each and every activity that occurred during the encounter).
 
+Otherwise, the CSV format features:
+
+* Each `Encounter` has a `Base_Encounter_Cost`, `Total_Claim_Cost`, and `Payer_Coverage`.
+* Each `Immunization` has a `Cost`.
+* Each `Medication` has a `Base_Cost`, `Payer_Coverage`, number of `Dispenses`, and a `TotalCost`.
+* Each `Procedure` as a `Base_Cost`.
+* Each `Patient` has a summation of `Healthcare_Expenses` and `Healthcare_Coverage`.
+* Each `Payer` has a summation of `Amount_Covered`, `Amount_Uncovered`, and `Revenue`.

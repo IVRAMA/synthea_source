@@ -35,4 +35,44 @@ Costs may be paid by insurance or out of pocket, depending on the situation.
 
 ## Payers
 
-In order for the costs to be covered, they need to be paid. This can be out of pocket expenses, but typically they are covered by a payer. Synthetic patients can purchase private insurance, or be covered by government/public insurance. The available payers are configurable in the [src/main/resources/payers/insurance_companies.csv](https://github.com/synthetichealth/synthea/blob/master/src/main/resources/payers/insurance_companies.csv) file.
+If there are costs, they have to be paid some how or by someone. These can be out of pocket expenses, but typically they are covered by a "payer" or insurance plan. Synthetic patients can purchase private insurance, or be covered by government/public insurance. The available payers are configurable in the [src/main/resources/payers/insurance_companies.csv](https://github.com/synthetichealth/synthea/blob/master/src/main/resources/payers/insurance_companies.csv) file.
+
+The keys fields in the payer file are `deductible`, `default_coinsurance`, `default_copay`, `monthly_premium`, and `ownership`.
+
+* `deductible`: a threshold of how much a synthetic patient has to pay out of pocket before medical expenses are covered by insurance.
+* `default_coinsurance`: the percentage of the cost paid by the insurer (where `0.95` is 95%).
+* `default_copay`: how much a synthetic patient has to pay up front, out of pocket, for each visit.
+* `monthly_premium`: the monthly cost paid by the synthetic patient to maintain insurance coverage.
+* `ownership`: `Government` or `Private`.
+
+I have read criticisms that the financial model of Synthea is US-centric and doesn't allow for situations like Universal Health Care. This is false: simply remove all payers, then make a single `Government` payer named with `0` for the `deductible`, `default_coinsurance`, `default_copay`, and `monthly_premium`, and set the `default_coinsurance` to `1.0` (or 100%).
+
+Be sure to adjust insurance parameters in `synthea.properties` if required:
+
+```properties
+# Payers
+generate.payers.insurance_companies.default_file = payers/insurance_companies.csv
+generate.payers.insurance_companies.medicare = Medicare
+generate.payers.insurance_companies.medicaid = Medicaid
+generate.payers.insurance_companies.dual_eligible = Dual Eligible
+```
+
+## Insurance Market
+
+How do our synthetic patients select insurance?
+
+If `Medicare` or `Medicaid` are contained in the `insurance_companies.csv` files, then [eligibility criteria](https://github.com/synthetichealth/synthea/blob/6ed19abf8ac7870a2c59b9fd734fc72bd32837e5/src/main/java/org/mitre/synthea/world/agents/Payer.java#L427-L460) are used for enrollment.
+
+Otherwise, synthetic patients will select plans (or no insurance) based on `selection_behavior` and mandates.
+
+The default `selection_behavior` is `random` -- where a patient will select a new insurer for every qualifying life event (e.g. adulthood, marriage, job change). 
+
+If a "Universal Health Coverage" model was implemented (see [Payers](#payers) above) then the same plan will be selected each time, regardless of `selection_behavior`.
+
+```properties
+# Payer selection behavior
+# How patients select a payer:
+#  best_rates - select insurance with best rates for person's existing conditions and medical needs
+#  random  - select randomly.
+generate.payers.selection_behavior = random
+```

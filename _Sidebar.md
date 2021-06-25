@@ -36,7 +36,7 @@
   - [[CPCDS Export]]
   - [[Symptoms Export]]
   - [OMOP](https://github.com/OHDSI/ETL-Synthea)
-- :new: [Claims, Payers, and Insurance|Claims,-Payers,-and-Insurance]]
+- :new: [[Claims, Payers, and Insurance|Claims,-Payers,-and-Insurance]]
 - Experimental Features
   - [[Evolving a Population]]
 - [[Custom Reports]]

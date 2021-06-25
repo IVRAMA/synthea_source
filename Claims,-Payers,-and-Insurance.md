@@ -57,9 +57,9 @@ generate.payers.insurance_companies.medicaid = Medicaid
 generate.payers.insurance_companies.dual_eligible = Dual Eligible
 ```
 
-### Payers: Universal Healthcare
+### Payers: Universal Healthcare or National Health Insurance
 
-I have read criticisms that the financial model of Synthea is US-centric and doesn't allow for situations like Universal Healthcare. This is only partially true. If you want Universal Healthcare: simply remove all payers, then make a single `Government` payer with `0` for the `deductible`, `default_coinsurance`, `default_copay`, and `monthly_premium`, and set the `default_coinsurance` to `1.0` (or 100%).
+I have read criticisms that the financial model of Synthea is US-centric and doesn't allow for situations like Universal Healthcare or a National Health Insurance (i.e. "Single Payer") plan. This is only partially true. If you want to create this situation: simply remove all payers, then make a single `Government` payer with `0` (or the appropriate amounts in the country of your choice) for the `deductible`, `default_coinsurance`, `default_copay`, and `monthly_premium`, and set the `default_coinsurance` to `1.0` (or 100%).
 
 ### Payers: Haggling or "Adjustments" (Optional)
 

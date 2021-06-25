@@ -86,7 +86,7 @@ If `Medicare` or `Medicaid` are contained in the `insurance_companies.csv` files
 
 Otherwise, synthetic patients will select plans (or no insurance) based on `selection_behavior` and mandates.
 
-The default `selection_behavior` is `random` -- where a patient will select a new insurer for every qualifying life event (e.g. adulthood, marriage, job change).
+The default `selection_behavior` is `random` -- where a patient will randomly select a new insurer for every qualifying life event (e.g. adulthood, marriage, job change).
 
 The other available `selection_behavior` is `best_rates` -- where a patient will select a new insurer on the best available cost. However, keep in mind that research has shown that this is **not** how patients in the United States select insurance plans in practice (e.g. in the United States it is often tied to employment).
 

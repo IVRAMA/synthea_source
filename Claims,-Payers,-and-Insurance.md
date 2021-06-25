@@ -90,7 +90,7 @@ The default `selection_behavior` is `random` -- where a patient will select a ne
 
 The other available `selection_behavior` is `best_rates` -- where a patient will select a new insurer on the best available cost. However, keep in mind that research has shown that this is **not** how patients in the United States select insurance plans in practice (e.g. in the United States it is often tied to employment).
 
-If a "Universal Health Coverage" model was implemented (see [Payers](#payers) above) then the same plan will be selected each time, regardless of `selection_behavior`.
+If a "[Universal Healthcare](https://github.com/synthetichealth/synthea/wiki/Claims,-Payers,-and-Insurance#payers-universal-healthcare)" model was implemented then the same plan will be selected each time, regardless of `selection_behavior`.
 
 ```properties
 # Payer selection behavior

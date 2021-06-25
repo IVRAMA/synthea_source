@@ -65,7 +65,9 @@ If `Medicare` or `Medicaid` are contained in the `insurance_companies.csv` files
 
 Otherwise, synthetic patients will select plans (or no insurance) based on `selection_behavior` and mandates.
 
-The default `selection_behavior` is `random` -- where a patient will select a new insurer for every qualifying life event (e.g. adulthood, marriage, job change). 
+The default `selection_behavior` is `random` -- where a patient will select a new insurer for every qualifying life event (e.g. adulthood, marriage, job change).
+
+The other available `selection_behavior` is `best_rates` -- where a patient will select a new insurer on the best available cost. However, keep in mind that research has shown that this is **not** how patients in the United States select insurance plans in practice (e.g. in the United States it is often tied to employment).
 
 If a "Universal Health Coverage" model was implemented (see [Payers](#payers) above) then the same plan will be selected each time, regardless of `selection_behavior`.
 
@@ -76,3 +78,19 @@ If a "Universal Health Coverage" model was implemented (see [Payers](#payers) ab
 #  random  - select randomly.
 generate.payers.selection_behavior = random
 ```
+
+Another set of parameters to consider are the _mandate_ parameters. These represent something like the Affordable Care Act, the Massachusetts Individual Mandate, or other foreign Universal Healthcare plans.
+
+```properties
+# in Massachusetts, the individual insurance mandate became law in 2006
+# in the US, the Affordable Care Act become law in 2010,
+# and individual and employer mandates took effect in 2014.
+# mandate.year will determine when individuals with an occupation score above mandate.occupation
+# receive employer mandated insurance (aka "private" insurance).
+# prior to mandate.year, anyone with income greater than the annual cost of an insurance plan
+# will purchase the insurance.
+generate.insurance.mandate.year = 2006
+generate.insurance.mandate.occupation = 0.2
+```
+
+If you want compulsory insurance plans for everyone (regardless of the historical accuracy), change the mandate year to something like `1900` and the mandate occupation to `0`.

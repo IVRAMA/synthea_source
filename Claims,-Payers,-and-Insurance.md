@@ -2,6 +2,8 @@ This page provides a brief overview of the "health economics" built into Synthea
 
 ## Costs
 
+> See our wiki page on [Cost Data](https://github.com/synthetichealth/synthea/wiki/Cost-Data) for additional details.
+
 Let's start with costs. Dollars and cents.
 
 Every piece of care provided to our synthetic patients costs some synthetic money.
@@ -94,3 +96,18 @@ generate.insurance.mandate.occupation = 0.2
 ```
 
 If you want compulsory insurance plans for everyone (regardless of the historical accuracy), change the mandate year to something like `1900` and the mandate occupation to `0`.
+
+## Export Options
+
+Okay, so you reconfigured the economics of healthcare in Synthea, and you want to see the claims? So, how do you find them?
+
+Claims are available in different ways in the different export formats.
+
+If you [export HL7 FHIR](https://github.com/synthetichealth/synthea/wiki/HL7-FHIR), then you may have `Coverage` and `ExplanationOfBenefit` resources to examine.
+
+Other options include [CPCDS export](https://github.com/synthetichealth/synthea/wiki/CPCDS-Export) and the [CSV export](https://github.com/synthetichealth/synthea/wiki/CSV-File-Data-Dictionary).
+
+Most people find the CSV exporter the easiest to use, but it is not an international standard like HL7 FHIR, so don't be fooled into thinking our CSV format is representative of real-world data repositories.
+
+The CSV format contains [Claims](https://github.com/synthetichealth/synthea/wiki/CSV-File-Data-Dictionary#claims) and [Claims Transactions](https://github.com/synthetichealth/synthea/wiki/CSV-File-Data-Dictionary#claims-transactions) tables, where the `Claims` table includes overall claim information for each encounter, and the `Claims Transactions` table includes data for each transaction for each line item (in other words, each financial action related to each and every activity that occurred during the encounter).
+

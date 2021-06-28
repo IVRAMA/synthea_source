@@ -23,3 +23,12 @@ street:
 Languages currently supported (but not necessarily defined):
 
 `english`,`spanish`,`french`,`french_creole`,`german`,`russian`,`portuguese`,`polish`,`greek`,`chinese`,`hindi`,`arabic`
+
+## Numbers in the names?
+
+The synthetic patients have numbers appended to their names so it is painfully obvious that they are fake and no one could mistake them for real patients. If you want to turn this capability off, edit the following property to `false`:
+
+```properties
+# If true, person names have numbers appended to them to make them more obviously fake
+generate.append_numbers_to_person_names = true
+```

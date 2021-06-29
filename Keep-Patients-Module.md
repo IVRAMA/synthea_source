@@ -1,7 +1,7 @@
 Synthea supports the ability to filter the patient records that are exported, using a module built with the [[Generic Module Framework]].
 The basic process is as follows:
 
- 1. Synthea is run with some combination of arguments, including a "keep patients" module, e.g.: `run_synthea -p 100 -k sample_module.json Utah Sandy`
+ 1. Synthea is run with some combination of arguments, including a "keep patients" module specified with the `-k` flag, e.g.: `run_synthea -p 100 -k sample_module.json Utah Sandy`
 
  2. For the given number of patients, Synthea will:  
   i. Select random demographics for a new patient  

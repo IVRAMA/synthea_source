@@ -14,6 +14,8 @@ The basic process is as follows:
 It is very easy to build a "keep module" that only keeps impossible patients. (For instance, no patient under the age of 18 can get diabetes in synthea. Trying to generating a population with ages 1-100 where every patient has diabetes will never finish, because if it tries to generate a patient under 18 it will never succeed and keep looping forever as it tries with a different seed. To successfully generate a dataset of "only diabetes", make sure the age range is at least 18+)
 Use at your own risk. Make sure the demographics settings that you are using align with the patient characteristics you are expecting.
 
+Note also that this uses a reduced version of the module framework to run through the module. The "keep module" should primarily include Initial, Terminal, and Simple states, with transitions using whatever logic is needed to select patients. Use of other state types may produce unexpected results.
+
 ## Sample Keep Patient Modules
 #### 1. Keep patients with attribute 'diabetes' == true
 ![](https://user-images.githubusercontent.com/13512036/116620274-9a1b0e00-a90f-11eb-91d0-b1031bb5a3bb.png)

@@ -39,4 +39,5 @@
 - :new: [[Claims, Payers, and Insurance|Claims,-Payers,-and-Insurance]]
 - Experimental Features
   - [[Evolving a Population]]
+  - [[Keep Patients Module]]
 - [[Custom Reports]]

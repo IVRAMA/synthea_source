@@ -12,8 +12,7 @@ Currently supported FHIR Resources:
 - `ExplanationOfBenefit` (R4 and STU3 only, Blue Button 2.0 Implementation Guide in STU3)
 - `Goal`
 - `ImagingStudy`
-- `Immunization`
-- `Location` 
+- `Immunization` 
 - `MedicationRequest`
 - `Observation`
 - `Organization`

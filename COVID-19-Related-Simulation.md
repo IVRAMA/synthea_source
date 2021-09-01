@@ -1,4 +1,4 @@
-**Note: Some of these features are currently in the [c19-updates branch](https://github.com/synthetichealth/synthea/tree/c19-updates).**
+**Note: Some of these features are currently in the [c19-updates branch](https://github.com/synthetichealth/synthea/tree/c19-updates), but not in the main distribution of Synthea.**
 
 Synthea provides simulation of [SARS-CoV-2](https://en.wikipedia.org/wiki/Severe_acute_respiratory_syndrome_coronavirus_2) infection, progression to [COVID-19](https://en.wikipedia.org/wiki/COVID-19) and vaccination. Given the recency of the COVID-19 pandemic, Synthea is able to leverage real-world data to simulate infection and vaccinate rates.
 
@@ -31,3 +31,7 @@ Vaccination logic is driven by the `org.mitre.synthea.modules.covid.C19Immunizat
 1. Administer second dose for Pfizer-BioNTech COVID-19 Vaccine or Moderna COVID-19 Vaccine at the appropriate timing
 
 Individuals who initially do not obtain a vaccination, will transition into the logic provided by `org.mitre.synthea.modules.covid.LateAdopterModel`. This transition will happen in the simulation at the time specified by `C19ImmunizationModule.LATE_ADOPTION_START_TIME`. The logic provides a chance that the individual will seek vaccination for a time in the simulation for which Synthea does not have real world data. The chance for age ranges was arbitrarily chosen by the Synthea team, with those under 16 years old starting with a probability of 0.4 of seeking vaccination given the short window of time it has been available. The chance that an individual will be vaccinated drops by half every two weeks in the simulation. Eventually, when the probability drops below 0.001 in the simulation, the individual will enter a state where they will never be vaccinated.
+
+### Updating Vaccination Data
+
+The Synthea project provides a method for updating vaccination data. Users can run the `update_covid_stats.js` script, contained in `src/main/javascript`. This script will fetch vaccination data from CDC and update `covid_dose_rates.csv` as well as `covid_first_shot_percentage_by_age.json`. The script requires [node.js](https://nodejs.org/en/) (the script was tested with version 16.5.0) and requires the [npm](https://www.npmjs.com) packages [axios](https://www.npmjs.com/package/axios) and [csv-writer](https://www.npmjs.com/package/csv-writer) to be installed. 

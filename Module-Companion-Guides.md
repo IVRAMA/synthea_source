@@ -14,4 +14,5 @@ Other modules have modest Jupyter Notebooks that present basic analysis of the r
   * [Medications: Strong Opioid Pain Reliever](https://synthetichealth.github.io/module-builder/#medications/strong_opioid_pain_reliever)
 * Sepsis [[Module](https://synthetichealth.github.io/module-builder/#sepsis)] [[Companion Guide](http://hdx.mitre.org/downloads/module_guides/Module_Companion_Guide_Sepsis_508.pdf)]
 * Spina Bifida [[Module](https://synthetichealth.github.io/module-builder/#spina_bifida)] [[Companion Guide](http://hdx.mitre.org/downloads/module_guides/Module_Companion_Guide_Spina_Bifida_508.pdf)]
+* [COVID-19 Simulation Information](https://github.com/synthetichealth/synthea/wiki/COVID-19-Related-Simulation)
  

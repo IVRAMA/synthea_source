@@ -13,3 +13,7 @@ Individuals who are vaccinated in the simulation are 100 times less likely to be
 ### Updating Infection Rate Data
 
 The Synthea project provides a method for updating case count data. Users can run the `update_case_counts.js` script, contained in `src/main/javascript`. This script will fetch the case count data from GitHub and update `covid19_prob.csv`. The script requires [node.js](https://nodejs.org/en/) (the script was tested with version 16.5.0) and [curl](https://curl.se) to be installed. 
+
+## COVID-19 Vaccinations
+
+Synthea simulates COVID-19 vaccination as it has been rolled out to the population of the US. Synthea will make a vaccine available in the simulation on the date it received EUA from the FDA. Individuals will be eligible to be vaccinated, based on their age in the simulation and the relevant EUA rules in place during that time. The time at which an individual in the simulation will receive a vaccination is based on their age and the rate at which individuals in their age range were vaccinated in the US. This information is obtained from [data.cdc.gov](https://data.cdc.gov/Vaccinations/COVID-19-Vaccination-Demographics-in-the-United-St/km4m-vcsb).

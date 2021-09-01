@@ -17,3 +17,17 @@ The Synthea project provides a method for updating case count data. Users can ru
 ## COVID-19 Vaccinations
 
 Synthea simulates COVID-19 vaccination as it has been rolled out to the population of the US. Synthea will make a vaccine available in the simulation on the date it received EUA from the FDA. Individuals will be eligible to be vaccinated, based on their age in the simulation and the relevant EUA rules in place during that time. The time at which an individual in the simulation will receive a vaccination is based on their age and the rate at which individuals in their age range were vaccinated in the US. This information is obtained from [data.cdc.gov](https://data.cdc.gov/Vaccinations/COVID-19-Vaccination-Demographics-in-the-United-St/km4m-vcsb).
+
+Vaccination logic is driven by the `org.mitre.synthea.modules.covid.C19ImmunizationModule`. A high level overview of this logic is:
+
+1. Wait until December 11, 2020 before doing anything. This was the date of the first EUA for COVID-19 in the US.
+1. Determine if the individual is eligible based on age, given the time in the simulation.
+1. If they are eligible, determine whether they will get vaccinated. This is a randomly weighted selected, with the probability of the individual being vaccinated equivalent to the national percentage of individuals in their age range who have had at least one vaccine dose.
+1. If the individual will be vaccinated, select a date for their vaccination, based on vaccination date distribution data
+1. Select a vaccine (Pfizer-BioNTech COVID-19 Vaccine, Moderna COVID-19 Vaccine or Johnson & Johnson (Janssen) COVID-19) based on national statistics on vaccine usage.
+1. Wait until the selected vaccination date
+1. Check if the individual has an active COVID-19 case
+1. Administer vaccine if there is no COVID-19 active, or COVID-19 has resolved
+1. Administer second dose for Pfizer-BioNTech COVID-19 Vaccine or Moderna COVID-19 Vaccine at the appropriate timing
+
+Individuals who initially do not obtain a vaccination, will transition into the logic provided by `org.mitre.synthea.modules.covid.LateAdopterModel`. This transition will happen in the simulation at the time specified by `C19ImmunizationModule.LATE_ADOPTION_START_TIME`. The logic provides a chance that the individual will seek vaccination for a time in the simulation for which Synthea does not have real world data. The chance for age ranges was arbitrarily chosen by the Synthea team, with those under 16 years old starting with a probability of 0.4 of seeking vaccination given the short window of time it has been available. The chance that an individual will be vaccinated drops by half every two weeks in the simulation. Eventually, when the probability drops below 0.001 in the simulation, the individual will enter a state where they will never be vaccinated.

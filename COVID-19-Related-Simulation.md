@@ -1,0 +1,3 @@
+**Note: Some of these features are currently in the [c19-updates branch](https://github.com/synthetichealth/synthea/tree/c19-updates).**
+
+Synthea provides simulation of [SARS-CoV-2](https://en.wikipedia.org/wiki/Severe_acute_respiratory_syndrome_coronavirus_2) infection, progression to [COVID-19](https://en.wikipedia.org/wiki/COVID-19) and vaccination. Given the recency of the COVID-19 pandemic, Synthea is able to leverage real-world data to simulate infection and vaccinate rates.

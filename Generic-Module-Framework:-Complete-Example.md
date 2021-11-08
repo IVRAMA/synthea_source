@@ -197,8 +197,8 @@ An [Encounter](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Fr
 At this point, there are a few possibilities:
 
 * 70% chance the patient is cured or in some kind of remission (transition to [Terminal](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-States#terminal) state)
-* 10% chance the patient will be a candidate for surgery (transition to the `Pre_Examplotomy` [Delay](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-States#delay) state)
-* 20% chance the patient will die (transition to the `Last_Days` [Delay](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-States#delay) state)
+* 20% chance the patient will be a candidate for surgery (transition to the `Pre_Examplotomy` [Delay](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-States#delay) state)
+* 10% chance the patient will die (transition to the `Last_Days` [Delay](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-States#delay) state)
 
 In the case of the `Last_Days` state, the patient will [Delay](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-States#delay) 8 to 20 years before succumbing to [Death](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-States#death).
 

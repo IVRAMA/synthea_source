@@ -40,4 +40,5 @@
 - Experimental Features
   - [[Evolving a Population]]
   - [[Keep Patients Module]]
+  - [[Fixed Records]]
 - [[Custom Reports]]

@@ -14,6 +14,7 @@ Currently supported FHIR Resources:
 - `ImagingStudy`
 - `Immunization` 
 - `MedicationRequest`
+- `MedicationAdministration`
 - `Observation`
 - `Organization`
 - `Patient`

@@ -27,7 +27,6 @@ Resources only supported with R4 and US Core:
 - `DocumentReference` (for clinical notes)
 - `Location`
 - `Medication`
-- `MedicationStatement`
 - `PractitionerRole`
 - `Provenance`
 

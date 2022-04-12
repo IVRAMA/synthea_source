@@ -272,8 +272,8 @@ Data Dictionary information for each CSV table follows below.
 | | Zip | String | `false` | Patient's zip code. |
 | | Lat | Numeric | `false` | Latitude of Patient's address. |
 | | Lon | Numeric | `false` | Longitude of Patient's address. |
-| | Healthcare_Expenses | `true` | The total lifetime cost of healthcare to the patient (i.e. what the patient paid). |
-| | Healthcare_Coverage | `true` | The total lifetime cost of healthcare services that were covered by Payers (i.e. what the insurance company paid). |
+| | Healthcare_Expenses | Numeric | `true` | The total lifetime cost of healthcare to the patient (i.e. what the patient paid). |
+| | Healthcare_Coverage | Numeric | `true` | The total lifetime cost of healthcare services that were covered by Payers (i.e. what the insurance company paid). |
 
 # Payer Transitions
 | | Column Name | Data Type | Required? | Description |

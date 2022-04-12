@@ -90,7 +90,7 @@ Data Dictionary information for each CSV table follows below.
 | | Status2 | String | `false` | Status of the claim from the Secondary Insurance. `BILLED` or `CLOSED`. |
 | | StatusP | String | `false` | Status of the claim from the Patient. `BILLED` or `CLOSED`. |
 | | Outstanding1 | Numeric | `false` | Total amount of money owed by Primary Insurance. |
-| | Outstanding1 | Numeric | `false` | Total amount of money owed by Secondary Insurance. |
+| | Outstanding2 | Numeric | `false` | Total amount of money owed by Secondary Insurance. |
 | | OutstandingP | Numeric | `false` | Total amount of money owed by Patient. |
 | | LastBilledDate1 | Date (`yyyy-MM-dd'T'HH:mm'Z'`) | `false` | Date the claim was sent to Primary Insurance. |
 | | LastBilledDate2 | Date (`yyyy-MM-dd'T'HH:mm'Z'`) | `false` | Date the claim was sent to Secondary Insurance. |

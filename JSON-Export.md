@@ -1,7 +1,5 @@
 # JSON Export
 
-**Note: This feature only exists on the [json-export](https://github.com/synthetichealth/synthea/tree/json-export) currently**
-
 The JSON Export is somewhat close to a Synthea "object dump". It uses the [Gson library](https://github.com/google/gson) to serialize instances of the `Person` class into JSON. Each `Person` is written into a single JSON file in a directory called `json`, where ever Synthea is configured to output records.
 
 ## Export Properties

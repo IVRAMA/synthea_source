@@ -70,3 +70,7 @@ You can enable Comma-Separated Value (CSV) records in `src/main/resources/synthe
 
 ### CPCDS
 CPCDS is a data standard for exporting Common Payer Clinical Data Sets in a flat CSV file with repeating line numbers for multiple entries. Its primary role is to assist in transferring insurance data into FHIR Explanation of Benefits. See [[CPCDS Export]].
+
+### JSON Export
+
+The [[JSON Export]] is somewhat close to a Synthea "object dump". It uses the [Gson library](https://github.com/google/gson) to serialize instances of the `Person` class into JSON. Each `Person` is written into a single JSON file in a directory called `json`, where ever Synthea is configured to output records. See [[JSON Export]]

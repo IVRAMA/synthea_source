@@ -35,6 +35,7 @@
   - [[CSV File Data Dictionary]]
   - [[CPCDS Export]]
   - [[Symptoms Export]]
+  - [[JSON Export]]
   - [OMOP](https://github.com/OHDSI/ETL-Synthea)
 - :new: [[Claims, Payers, and Insurance|Claims,-Payers,-and-Insurance]]
 - Experimental Features

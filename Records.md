@@ -51,7 +51,7 @@ Supported FHIR Resources:
 Encounters are processed to the FHIR record one at a time. When an encounter is processed, all the other unprocessed events/resource in procedures, conditions, observations, and immunizations that occur before the encounter are written to the FHIR record. This simulates the diagnoses and recording that takes place during medical encounters. 
 
 ### CCDA Record
-The CCDA Record uses the [MDHT CDA Tools](http://cdatools.org/) library along with templates from the [health-data-standards](https://github.com/projectcypress/health-data-standards) gem to export patients in CCDA XML.
+The CCDA Record uses the [MDHT CDA Tools](https://github.com/mdht/mdht) library along with templates from the [health-data-standards](https://github.com/projectcypress/health-data-standards) gem to export patients in CCDA XML.
 
 Supported CCDA Entries:
  - Vital Signs

@@ -233,3 +233,15 @@ An example file with a single entity is as follows:
   ]
 }
 ```
+
+This example has a single entity with three seeds. Each seed has a `period`, over which it is active. The `period` for the last seed for an entity should not have an `end` value. The last seed is what will be used until the end of the simulation for the person.
+
+The first seed has two variants. Both variants have a different `givenName` than the seed. The second variant also has a date of birth that is off by one month.
+
+As a simulation for a person progresses, Synthea will detect when the time range for one seed has completed and it should switch to another. When this happens, all of the preferred providers in Synthea will be reset. This allows a person to move in Synthea and select new providers in their new location.
+
+When using this feature, the configuration property `exporter.split_records` will be set to `true`. This means that when a person moves in the simulation, they will likely have a separate set of health records generated in the simulation.
+
+The clinical simulation in Synthea will proceed normally when using this feature. This means that a variable number of records may be exported for an entity depending on the randomness of the simulation. If a person does not seek care in the simulation while a particular seed is active, then there will be no records with variants associated with that seed in the output.
+
+When exporting records for the individual, Synthea will look at the seed with a period that includes the date for the last encounter for the record. It will then select a variant and demographic information for the individual will be populated with the variant information.

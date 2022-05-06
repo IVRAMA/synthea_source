@@ -245,3 +245,9 @@ When using this feature, the configuration property `exporter.split_records` wil
 The clinical simulation in Synthea will proceed normally when using this feature. This means that a variable number of records may be exported for an entity depending on the randomness of the simulation. If a person does not seek care in the simulation while a particular seed is active, then there will be no records with variants associated with that seed in the output.
 
 When exporting records for the individual, Synthea will look at the seed with a period that includes the date for the last encounter for the record. It will then select a variant and demographic information for the individual will be populated with the variant information.
+
+### Caveats
+
+Seeds are used as "ground truth" in the clinical simulation, so it needs to be information that Synthea understands. Cities must be present in the [Synthea demographics file](https://github.com/synthetichealth/synthea/blob/master/src/main/resources/geography/demographics.csv). Note that not all cities or towns are present in the demographics file, so be sure to verify that the city being used is one that Synthea has information for.
+
+The current format allows for the creation of invalid dates, such as February 30, since date of birth is just a JSON string. While some users may wish to use something like that to show some data systems that may allow for the storage of invalid dates, the Synthea tools are not capable of handling invalid dates. Synthea is capable of handling valid dates that are supposed to represent typos but completely unreasonable for people alive today, such as "February 11, 22" (the actual year 22) or "February 11, 2202". Dates like this are fine to use in variants, but should not be used in seeds. 

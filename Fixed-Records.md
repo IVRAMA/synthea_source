@@ -111,7 +111,7 @@ Users supply a file to Synthea using the `-f` flag that contains entities.  When
 
 An example file with a single entity is as follows:
 
-```
+```json
 {
   "records": [
     {
@@ -228,7 +228,6 @@ An example file with a single entity is as follows:
             }
           ]
         }
-
       ]
     }
   ]

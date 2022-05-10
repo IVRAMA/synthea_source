@@ -20,7 +20,7 @@ If you want to edit existing modules to change their behavior, we recommend that
 
 When you are finished editing the module, click the "Download" link. That will open a modal dialog showing you the module JSON. Click the "Download" button again and save your module file.
 
-Next, **replace** the original module file in `src/main/resources/modules` (along with any subfolders if it is a submodule). The next time you run Synthea, it will use your modified versions.
+Next, **replace** the original module file in `src/main/resources/modules` (add any subfolders to that path if it is a submodule). The next time you run Synthea, it will use your modified versions.
 
 ## Table-Based Transitions
 Note: if your module contains [Table-based Transitions](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-Transitions#table), and you altered those tables, then you also need those CSV files in a subfolder within your modules directory called `lookup_tables`.

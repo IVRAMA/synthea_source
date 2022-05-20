@@ -1,3 +1,7 @@
+### Canadian Demographic Data
+Canadian demographic files can now be found in our Synthea International repository: https://github.com/synthetichealth/synthea-international/tree/master/ca
+
+### Overview
 Health care in Canada is mostly a provincial responsibility, the [provider files](https://github.com/synthetichealth/synthea/wiki/Provider-Data) from Canada would need to be derived for each jurisdiction of interest. How to get these files will depend on the province(s) you are wanting to simulate and might be obtained through the health agencies of each jurisdiction or through organizations that maintain health-related data repositories. 
 
 ### Zipcode and demographics file

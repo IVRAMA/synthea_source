@@ -28,7 +28,7 @@ Here is the recommended sequence for creating and loading FHIR transaction bundl
   - `exporter.fhir.transaction_bundle = true`
   - `exporter.practitioner.fhir.export = true`
   - `exporter.hospital.fhir.export = true`
-2. `run_sythea ...`
+2. `run_synthea ...`
 3. Upload the `output/fhir/hospitalinformation.....json` bundle
 4. Upload the `output/fhir/practitionerinformation.....json` bundle
 5. Upload each patient bundle

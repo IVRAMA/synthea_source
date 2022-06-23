@@ -9,26 +9,33 @@ The BFD RIF exporter produces files that conform to the following specifications
 
 The exporter is configured via a [set of properties](https://github.com/synthetichealth/synthea/blob/master/src/main/resources/synthea.properties) as shown below with their default values: 
 
+- `exporter.bfd.bene_id_start = -1000000` defines the start value of `BENE_ID`, the first exported patient will get the specified value, subsequent ids are monotonically decremented from that value
+- `exporter.bfd.clm_id_start = -100000000` defines the start value of `CLM_ID`, the first exported claim will get the specified value, subsequent ids are monotonically decremented from that value
+- `exporter.bfd.clm_grp_id_start = -100000000` defines the start value of `CLM_GRP_ID`, the first exported group will get the specified value, subsequent ids are monotonically decremented from that value
+- `exporter.bfd.pde_id_start = -100000000` defines the start value of `PDE_ID`, the first exported PDE claim will get the specified value, subsequent ids are monotonically decremented from that value
+- `exporter.bfd.mbi_start = 1S00-E00-AA00` defines the start value of `MBI_NUM`, the first exported patient will use that value, subsequent ids will monotonically increase from that value
+- `exporter.bfd.hicn_start = T01000000A` defines the start value of `BENE_CRNT_HIC_NUM`, the first exported record will use that value, subsequent ids will monotonically increase from that value.
+- `exporter.bfd.partc_contract_start = Y0001` defines the start value of Part C contract IDs that will be used in `PTC_CNTRCT_JAN_ID` to `PTC_CNTRCT_DEC_ID`, the first contract will use that id, subsequent ids will monotonically increase from that value.
+- `exporter.bfd.partc_contract_count = 10` defines the number of Part C contracts that Synthea will use in exports; each year, each patient will be randomly assigned to one of the contracts (or no contract).
+- `exporter.bfd.partd_contract_start = Z0001` defines the start value of Part D contract IDs that will be used in `PLAN_CNTRCT_REC_ID`, the first contract will use that id, subsequent ids will monotonically increase from that value.
+- `exporter.bfd.partd_contract_count = 10` defines the number of Part D contracts that Synthea will use in exports; each year, each patient will be randomly assigned to one of the contracts (or no contract).
+- `exporter.bfd.plan_benefit_package_start = 800` defines the starting value of plan benefit package identifiers
+- `exporter.bfd.plan_benefit_package_count = 5` defines the number of plan benefit package identifiers, each Part C and Part D plan will share the same set of plan benefit package identifiers.
+- `exporter.bfd.clia_labs_start = 00A0000000` defines the start number of CLIA lab numbers that will be used to populate `CARR_LINE_CLIA_LAB_NUM`.
+- `exporter.bfd.clia_labs_count = 10` defines the number of CLIA lab numbers that will be used.
+- `exporter.bfd.cutoff_date=20140529` defines the earliest date for any exported claims
+
+At the end of a Synthea run, the exporter will create an `end_state.properties` file that captures the final value of any of the above configuration options that require a monotonically increasing or decreasing value per beneficiary or claim. The value in this file will override the configured values to permit subsequent runs of Synthea to start where the prior run ended. An example file is shown below.
+
 ```
-exporter.bfd.export = false
-exporter.bfd.require_code_maps = true
-exporter.bfd.bene_id_start = -1000000
-exporter.bfd.clm_id_start = -100000000
-exporter.bfd.clm_grp_id_start = -100000000
-exporter.bfd.pde_id_start = -100000000
-exporter.bfd.fi_doc_cntl_num_start = -100000000
-exporter.bfd.carr_clm_cntl_num_start = -100000000
-exporter.bfd.mbi_start = 1S00-E00-AA00
-exporter.bfd.hicn_start = T01000000A
-exporter.bfd.partc_contract_start = Y0001
-exporter.bfd.partc_contract_count = 10
-exporter.bfd.plan_benefit_package_start = 800
-exporter.bfd.plan_benefit_package_count = 5
-exporter.bfd.partd_contract_start = Z0001
-exporter.bfd.partd_contract_count = 10
-exporter.bfd.clia_labs_start = 00A0000000
-exporter.bfd.clia_labs_count = 10
-exporter.bfd.cutoff_date=20140529
+exporter.bfd.hicn_start=T01000020A
+exporter.bfd.mbi_start=1S00E00AA20
+exporter.bfd.clm_grp_id_start=-100003266
+exporter.bfd.pde_id_start=-100000996
+exporter.bfd.fi_doc_cntl_num_start=-100000575
+exporter.bfd.bene_id_start=-1000020
+exporter.bfd.carr_clm_cntl_num_start=-100001695
+exporter.bfd.clm_id_start=-100002270
 ```
 
 ## Random and Fixed Values

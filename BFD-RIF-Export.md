@@ -7,7 +7,7 @@ The BFD RIF exporter produces files that conform to the following specifications
 
 ## Configuration
 
-The exporter is configured via a set of properties as shown below with their default values. 
+The exporter is configured via a [set of properties](https://github.com/synthetichealth/synthea/blob/master/src/main/resources/synthea.properties) as shown below with their default values: 
 
 ```
 exporter.bfd.export = false

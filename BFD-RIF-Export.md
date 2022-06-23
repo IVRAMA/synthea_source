@@ -25,7 +25,7 @@ The exporter is configured via a [set of properties](https://github.com/syntheti
 - `exporter.bfd.clia_labs_count = 10` defines the number of CLIA lab numbers that will be used.
 - `exporter.bfd.cutoff_date=20140529` defines the earliest date for any exported claims
 
-At the end of a Synthea run, the exporter will create an `end_state.properties` file that captures the final value of any of the above configuration options that require a monotonically increasing or decreasing value per beneficiary or claim. The value in this file will override the configured values to permit subsequent runs of Synthea to start where the prior run ended. An example file is shown below.
+At the end of a Synthea run, the exporter will create an `end_state.properties` file that captures the final value of any of the above configuration options that require a monotonically increasing or decreasing value per beneficiary or claim. The values in this file can be used (via the `-c` command line switch) to override the configured values to permit subsequent runs of Synthea to start where the prior run ended. An example file is shown below.
 
 ```
 exporter.bfd.hicn_start=T01000020A

@@ -39,7 +39,8 @@ Data Dictionary information for each CSV table follows below.
 | | Stop | Date (`YYYY-MM-DD`) | `false` | The date the allergy ended, if applicable. |
 | :old_key: | Patient | UUID | `true` | Foreign key to the Patient. |
 | :old_key: | Encounter | UUID | `true` | Foreign key to the Encounter when the allergy was diagnosed. |
-| | Code | String | `true` | Allergy code from SNOMED-CT |
+| | Code | String | `true` | Allergy code |
+| | System | String | `true` | Terminology system of the Allergy code. `RxNorm` if this is a medication allergy, otherwise `SNOMED-CT`. |
 | | Description | String | `true` | Description of the Allergy |
 | | Type | String | `false` | Identify entry as an `allergy` or `intolerance`. |
 | | Category | String | `false` | Identify the category as `drug`, `medication`, `food`, or `environment`. |

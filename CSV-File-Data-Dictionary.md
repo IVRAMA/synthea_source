@@ -276,6 +276,7 @@ Data Dictionary information for each CSV table follows below.
 | | Lon | Numeric | `false` | Longitude of Patient's address. |
 | | Healthcare_Expenses | Numeric | `true` | The total lifetime cost of healthcare to the patient (i.e. what the patient paid). |
 | | Healthcare_Coverage | Numeric | `true` | The total lifetime cost of healthcare services that were covered by Payers (i.e. what the insurance company paid). |
+| | Income | Numeric | `true` | Annual income for the Patient |
 
 # Payer Transitions
 | | Column Name | Data Type | Required? | Description |

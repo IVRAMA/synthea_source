@@ -5,16 +5,20 @@ Synthea contains a framework for defining modules using JSON.  These JSON module
 
 This simplified example of childhood ear infections shows the flow of a generic module. In this instance, children get ear infections at different rates based on their age, are then diagnosed at an encounter, and then are prescribed either an antibiotic or a painkiller. 
 
-The [Module Builder](https://synthetichealth.github.io/module-builder/) is a web interface for clinicians and other healthcare professionals to design Synthea modules with no programming experience required.
+The [Module Builder](https://synthetichealth.github.io/module-builder/) is a web interface for clinicians and other healthcare professionals to design Synthea modules with no programming experience required. A short video introduction to the Module Builder is available on YouTube (linked below), and a [Tutorial](https://github.com/synthetichealth/synthea/wiki/Module-Builder-Tutorial) is available on this Wiki.
+
+<a href="https://youtu.be/cOfI6FOKv0s" target="_blank">
+<img width="566" alt="image" src="https://user-images.githubusercontent.com/1054765/182161550-42949594-7187-41b7-a0bd-61d268ce959c.png">
+</a>
 
 Details and examples for the core generic module concepts are available on the following pages:
 
-### [[Basics|Generic Module Framework: Basics]]
-### [[States|Generic Module Framework: States]]
-### [[Transitions|Generic Module Framework: Transitions]]
-### [[Logic|Generic Module Framework: Logic]]
-### [[Submodules|Generic Module Framework: Submodules]]
-### [[Complete Module Example: Examplitis|Generic Module Framework: Complete Example]]
+* [[Basics|Generic Module Framework: Basics]]
+* [[States|Generic Module Framework: States]]
+* [[Transitions|Generic Module Framework: Transitions]]
+* [[Logic|Generic Module Framework: Logic]]
+* [[Submodules|Generic Module Framework: Submodules]]
+* [[Complete Module Example: Examplitis|Generic Module Framework: Complete Example]]
 
 ***
 

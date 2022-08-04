@@ -52,30 +52,115 @@ Actions are driven by a key property name on the object.
 (technical note: this is because the YML library doesn't support discriminators like GSON does for JSON, think like how state types get mapped into a different class by type)
 
 #### Apply Profiles
-Key name: "profiles"
+|           | Field Name    | Type     | Required | Description                                                      |
+|-----------|---------------|----------|----------|------------------------------------------------------------------|
+| :old_key: | profiles      | List     | Yes      | List of profile/applicability pairs                              |
+|           |               |          |          |                                                                  |
+|           | profile       | URL      | Yes      | Profile URL to be added to resources                             |
+|           | applicability | FHIRPath | Yes      | FHIRPath to select resources that the profile should be added to |
 
 
 #### Set Values
-
+|           | Field Name    | Type                              | Required | Description                                                                           |
+|-----------|---------------|-----------------------------------|----------|---------------------------------------------------------------------------------------|
+| :old_key: | set_values    | List                              | Yes      | List of profile/applicability pairs                                                   |
+|           |               |                                   |          |                                                                                       |
+|           | applicability | FHIRPath                          | Yes      | FHIRPath to select resources to set fields on                                         |
+|           | fields        | List                              | Yes      | List of location/value pairs to set                                                   |
+|           |               |                                   |          |                                                                                       |
+|           | location      | FHIRPath                          | Yes      | FHIRPath to the field to set the value on                                             |
+|           | value         | raw value, Value Function, object | Yes      | The value to set on the target, or the function to fetch a value to set on the target |
+|           | transform     | Value Transformation              | No       | Transformation to apply to the value before setting on the target                     |
 
 #### Create Resource
-
+|           | Field Name      | Type                              | Required | Description                                                                                                                              |
+|-----------|-----------------|-----------------------------------|----------|------------------------------------------------------------------------------------------------------------------------------------------|
+| :old_key: | create_resource | List                              | Yes      | List of resource definitions to create                                                                                                   |
+|           |                 |                                   |          |                                                                                                                                          |
+|           | resourceType    | FHIR resource type                | Yes      | Resource type to create (Patient, Encounter, etc)                                                                                        |
+|           | based_on        | FHIRPath                          | No       | FHIRPath to select resources to base the new created resource off of. (Example use case, create an Appointment based on every Encounter) |
+|           | fields          | List                              | Yes      | List of location/value pairs to set on the created resource                                                                              |
+|           | writeback       | List                              | No       | List of location/value pairs to set on the selected based_on resource                                                                    |
+|           |                 |                                   |          |                                                                                                                                          |
+|           | location        | FHIRPath                          | Yes      | FHIRPath to the field to set the value on                                                                                                |
+|           | value           | raw value, Value Function, object | Yes      | The value to set on the target, or the function to fetch a value to set on the target                                                    |
+|           | transform       | Value Transformation              | No       | Transformation to apply to the value before setting on the target                                                                        |
 
 #### Keep Resources
-
+|           | Field Name     | Type                              | Required | Description                                                                                                                 |
+|-----------|----------------|-----------------------------------|----------|-----------------------------------------------------------------------------------------------------------------------------|
+| :old_key: | keep_resources | List\<FHIRPath\>                    | Yes      | List of FHIRPath to select resources that should be retained in the bundle, anything not selected by a rule will be removed |
 
 #### Delete Resources
-
+|           | Field Name     | Type                              | Required | Description                                                                                                                 |
+|-----------|----------------|-----------------------------------|----------|-----------------------------------------------------------------------------------------------------------------------------|
+| :old_key: | delete_resources | List\<FHIRPath\>                    | Yes      | List of FHIRPath to select resources that should be deleted in the bundle, anything selected by a rule will be removed |
 
 
 ### Value Functions
 
+| Function       | Arguments                           | Description                                                                                              |
+|----------------|-------------------------------------|----------------------------------------------------------------------------------------------------------|
+| `getField`     | FHIRPath pointing to field          | Get value from a field from current or based-on resource                                                 |
+| `findValue`    | FHIRPath pointing to resource/field | Find a value from another resource within the entire Bundle                                              |
+| `setRef`       |                                     | Create a reference to the current resource                                                               |
+| `findRef`      | FHIRPath pointing to resource       | Find a reference to another resource in the bundle                                                       |
+| `getAttribute` | Attribute key                       | Read value from a Synthea attribute. Note this can only be used when running in Synthea, not standalone. |
+| `randomCode`   | ValueSet URL                        | Pick a random code from the target ValueSet                                                              |
+
+
+Basic naming scheme here is "set" and "get" refer to a particular resource, (ie, the current one, or the resource a new one is being based on) and "find" refers to searching the entire bundle.
 
 ### Value Transforms
 
 https://github.com/synthetichealth/synthea/blob/flexporter/src/main/java/org/mitre/synthea/export/flexporter/ValueTransforms.java
 
+| Function     | Description                                                                                                                                                                             |
+|--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `toInstant`  | Convert the given date/time into an instant: `YYYY-MM-DDThh:mm:ss.sss+zz:zz`. If the given item doesn't have that level of precision, random values will populate the missing pieces.   |
+| `toDate`     | Convert the given date/time into a date: `YYYY-MM-DD`. If the given item doesn't have that level of precision, random values will populate the missing pieces.                          |
+| `toDateTime` | Convert the given date/time into a dateTime: `YYYY-MM-DDThh:mm:ss+zz:zz`. If the given item doesn't have that level of precision, random values will populate the missing pieces.       |
+| `toTime`     | Convert the given date/time into a time: `hh:mm:ss`. If the given item doesn't have that level of precision, random values will populate the missing pieces.                            |
+|              |                                                                                                                                                                                         |
+
 ## Examples
+
+### mCODE
+
+```yml
+actions:
+ - name: Apply Profiles
+   profiles:
+   - profile: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-cancer-patient
+     applicability: Patient
+
+   - profile: http://example.com/bloodpressure
+     applicability: Observation.code.coding.where($this.code = '85354-9')
+
+   - profile: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-tnm-clinical-stage-group
+     applicability: Observation.code.coding.where($this.code = '21908-9')
+
+   - profile: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-tnm-clinical-primary-tumor-category
+     applicability: Observation.code.coding.where($this.code = '21905-5')
+
+   - profile: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-tnm-clinical-regional-nodes-category
+     applicability: Observation.code.coding.where($this.code = '21906-3')
+
+   - profile: http://hl7.org/fhir/us/mcode/StructureDefinition/mcode-tnm-clinical-distant-metastases-category
+     applicability: Observation.code.coding.where($this.code = '21907-1')
+
+
+ - name: Create TNM References
+   set_values:
+     - applicability: Observation.code.coding.where($this.code = '21908-9')
+       fields:
+         - location: Observation.hasMember.where(display='Tumor Category').reference
+           value: $findRef([Observation.code.coding.where($this.code = '21905-5')])
+         - location: Observation.hasMember.where(display='Nodes Category').reference
+           value: $findRef([Observation.code.coding.where($this.code = '21906-3')])
+         - location: Observation.hasMember.where(display='Metastases Category').reference
+           value: $findRef([Observation.code.coding.where($this.code = '21907-1')])
+```
 
 
 ## Technical Notes

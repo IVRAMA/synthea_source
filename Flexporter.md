@@ -42,6 +42,7 @@ applicability: true
 # actions is a list of Action objects. see below for details
 actions:
  - name: Apply Profiles
+...
 ```
 
 ### Actions
@@ -60,6 +61,17 @@ Actions are driven by a key property name on the object.
 |           | applicability | FHIRPath | Yes      | FHIRPath to select resources that the profile should be added to |
 
 
+**Example**:  
+This example will apply the qicore-patient profile to all Patient resources, and qicore-encounter to all Encounters.
+```yml
+ - name: Apply Profiles
+   profiles:
+   - profile: http://hl7.org/fhir/us/qicore/StructureDefinition/qicore-patient
+     applicability: Patient
+   - profile: http://hl7.org/fhir/us/qicore/StructureDefinition/qicore-encounter
+     applicability: Encounter
+```
+
 #### Set Values
 |           | Field Name    | Type                              | Required | Description                                                                           |
 |-----------|---------------|-----------------------------------|----------|---------------------------------------------------------------------------------------|
@@ -71,6 +83,34 @@ Actions are driven by a key property name on the object.
 |           | location      | FHIRPath                          | Yes      | FHIRPath to the field to set the value on                                             |
 |           | value         | raw value, Value Function, object | Yes      | The value to set on the target, or the function to fetch a value to set on the target |
 |           | transform     | Value Transformation              | No       | Transformation to apply to the value before setting on the target                     |
+
+**Example 1**:  
+This example will read the value from Immunization.occurence[x] and set it on the Immunization.recorded field, for all Immunization resources.
+
+```yml
+ - name: testSetValues_getField
+   set_values:
+     - applicability: Immunization
+       fields:
+         - location: Immunization.recorded
+           value: $getField([Immunization.occurrence])
+```
+
+**Example 2**:  
+This example will set a full coding, with code/system/display, to Patient.maritalStatus.coding.
+
+```yml
+ - name: testSetValues_object
+   set_values:
+     - applicability: Patient
+       fields:
+         - location: Patient.maritalStatus.coding
+           value:
+               system: http://snomedct.io
+               code: "36629006"
+               display: "Legally married (finding)"
+```
+
 
 #### Create Resource
 |           | Field Name      | Type                              | Required | Description                                                                                                                              |
@@ -86,16 +126,60 @@ Actions are driven by a key property name on the object.
 |           | value           | raw value, Value Function, object | Yes      | The value to set on the target, or the function to fetch a value to set on the target                                                    |
 |           | transform       | Value Transformation              | No       | Transformation to apply to the value before setting on the target                                                                        |
 
+**Example**:   
+This example will create an instance of ServiceRequest for every instance of Procedure, with the following:  
+ - ServiceRequest.intent set to "plan"
+ - ServiceRequest.encounter.reference set to the same as the source Procedure.encounter.reference
+ - ServiceRequest.subject.reference set to a reference to the Patient resource
+ - Procedure.basedOn.reference set to a reference to the newly created ServiceRequest
+
+```yml
+ - name: testCreateResources_createBasedOn
+   create_resource: 
+     - resourceType: ServiceRequest
+       based_on: Procedure
+       fields:
+         - location: ServiceRequest.intent
+           value: plan
+         - location: ServiceRequest.encounter.reference
+           value: $getField([Procedure.encounter.reference])
+         - location: ServiceRequest.subject.reference
+           value: $findRef([Patient])
+       writeback:
+         - location: Procedure.basedOn.reference
+           value: $setRef([ServiceRequest])
+```
+
+
 #### Keep Resources
 |           | Field Name     | Type                              | Required | Description                                                                                                                 |
 |-----------|----------------|-----------------------------------|----------|-----------------------------------------------------------------------------------------------------------------------------|
 | :old_key: | keep_resources | List\<FHIRPath\>                    | Yes      | List of FHIRPath to select resources that should be retained in the bundle, anything not selected by a rule will be removed |
+
+**Example**:  
+This example will keep only the Patient, Encounter, and Condition resources. All other resources will be removed.
+
+```yml
+ - name: testKeepResources
+   keep_resources:
+     - Patient
+     - Encounter
+     - Condition
+```
 
 #### Delete Resources
 |           | Field Name     | Type                              | Required | Description                                                                                                                 |
 |-----------|----------------|-----------------------------------|----------|-----------------------------------------------------------------------------------------------------------------------------|
 | :old_key: | delete_resources | List\<FHIRPath\>                    | Yes      | List of FHIRPath to select resources that should be deleted in the bundle, anything selected by a rule will be removed |
 
+**Example**:  
+This example deletes the Provenance resource:
+
+```yml
+ - name: testDeleteResources
+   delete_resources:
+     - Provenance
+```
 
 ### Value Functions
 
@@ -123,7 +207,7 @@ https://github.com/synthetichealth/synthea/blob/flexporter/src/main/java/org/mit
 | `toTime`     | Convert the given date/time into a time: `hh:mm:ss`. If the given item doesn't have that level of precision, random values will populate the missing pieces.                            |
 |              |                                                                                                                                                                                         |
 
-## Examples
+## Full Examples
 
 ### mCODE
 
@@ -162,6 +246,10 @@ actions:
            value: $findRef([Observation.code.coding.where($this.code = '21907-1')])
 ```
 
+## Known Limitations
+
+ - ValueSets can only be loaded from the IG when they are fully defined and expanded within the IG. The existing Synthea terminology support works, but you have to provide your own terminology server.
+ - Resources removed by keep_resources or delete_resources will still be referenced by other resources. Need to define the best approach for what to do here. (Maybe options? "Cascade" = delete resources that reference deleted resources, "dangle" = leave dangling references, "prune field" = remove the reference field but leave the rest of the resource)
 
 ## Technical Notes
 At the core of the flexporter is the CustomFHIRPathResourceGeneratorR4 class - this is based on a community contribution within HAPI which we've added some additional functionality to.

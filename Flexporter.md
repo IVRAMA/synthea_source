@@ -11,13 +11,15 @@ The basic idea of the Flexporter is that users will define a series of transform
 
 ### In Synthea
 
-
+```
+./run_synthea -fm mapping_file [-ig ig_folder]
+```
 
 ### Standalone
 The Flexporter can also run standalone to post-process FHIR Bundles.
 
 ```
-./run_flexporter -m mapping_file -s source_fhir [-ig ig_folder]
+./run_flexporter -fm mapping_file -s source_fhir [-ig ig_folder]
 ```
 
 ( https://github.com/synthetichealth/synthea/blob/flexporter/src/main/java/RunFlexporter.java )

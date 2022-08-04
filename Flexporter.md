@@ -22,19 +22,50 @@ The Flexporter can also run standalone to post-process FHIR Bundles.
 ./run_flexporter -fm mapping_file -s source_fhir [-ig ig_folder]
 ```
 
-( https://github.com/synthetichealth/synthea/blob/flexporter/src/main/java/RunFlexporter.java )
+https://github.com/synthetichealth/synthea/blob/flexporter/src/main/java/RunFlexporter.java
 
 ## Mapping File
 
 The format of the mapping file is as follows:
 
+```yml
+---
+# name is just a friendly name for this mapping
+name: Flexporter Mapping
 
+# applicability determines whether this mapping applies to a given file.
+# for now the assumption is 1 file = 1 synthea patient bundle.
+# NOT YET IMPLEMENTED
+# Eventually this should be a FHIRPath which should return a "truthy" value if the mapping applies
+applicability: true
+
+# actions is a list of Action objects. see below for details
+actions:
+ - name: Apply Profiles
+```
 
 ### Actions
 
 https://github.com/synthetichealth/synthea/blob/flexporter/src/main/java/org/mitre/synthea/export/flexporter/Actions.java 
 
-####
+Actions are driven by a key property name on the object. 
+(technical note: this is because the YML library doesn't support discriminators like GSON does for JSON, think like how state types get mapped into a different class by type)
+
+#### Apply Profiles
+Key name: "profiles"
+
+
+#### Set Values
+
+
+#### Create Resource
+
+
+#### Keep Resources
+
+
+#### Delete Resources
+
 
 
 ### Value Functions

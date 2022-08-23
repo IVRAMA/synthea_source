@@ -3,7 +3,7 @@
 These instructions are intended for those just wishing to run Synthea. Those wishing to examine the Synthea source code, extend it or build the code locally should follow the [Developer Setup and Running](https://github.com/synthetichealth/synthea/wiki/Developer-Setup-and-Running) instructions instead.
 
 ## Prerequisites
- - Java 1.8 (select JDK, not JRE install)
+ - Java 1.8 or newer (select JDK, not JRE install)
 
 ## Installation
 

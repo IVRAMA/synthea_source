@@ -45,4 +45,6 @@
   - [[Keep Patients Module]]
   - [[Fixed Records]]
   - [[Flexporter]]
+  - [[Plans and Eligibilities]]
+  - [[Loss of Care (EXPERIMENTAL)]]
 - [[Custom Reports]]

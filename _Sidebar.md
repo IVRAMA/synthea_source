@@ -38,7 +38,7 @@
   - [[JSON Export]]
   - [[BFD RIF Export]]
   - [OMOP](https://github.com/OHDSI/ETL-Synthea)
-- :new: [[Claims, Payers, and Insurance|Claims,-Payers,-and-Insurance]]
+- [[Claims, Payers, and Insurance|Claims,-Payers,-and-Insurance]]
   - :new: [[Plans and Eligibility]]
 - Experimental Features
   - [[Evolving a Population]]

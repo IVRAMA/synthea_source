@@ -59,7 +59,16 @@ URL2 | https://factfinder.census.gov/bkmk/table/1.0/en/ACS/14_5YR/S1901/0400000U
 The SDoH file is county-level data. It is derived from the 2018 Social Vulnerability Index and the 2021 Community Health Rankings. The file has the following headers:
 
 ```
-FIPS_CODE,COUNTY_CODE,COUNTY,ST,STATE,FOOD_INSECURITY,SEVERE_HOUSING_COST_BURDEN,UNEMPLOYED,NO_VEHICLE_ACCESS,UNINSURED
+FIPS_CODE,
+COUNTY_CODE,
+COUNTY,
+ST,
+STATE,
+FOOD_INSECURITY,
+SEVERE_HOUSING_COST_BURDEN,
+UNEMPLOYED,
+NO_VEHICLE_ACCESS,
+UNINSURED
 ```
 
 The first five columns (`FIPS_CODE,COUNTY_CODE,COUNTY,ST,STATE`) are required and fixed.

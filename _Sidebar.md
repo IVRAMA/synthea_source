@@ -26,6 +26,7 @@
   - [[Logic|Generic Module Framework: Logic]]
   - [[Transitions|Generic Module Framework: Transitions]]
   - [[Submodules|Generic Module Framework: Submodules]]
+    - [[Medication Diversification Tool (MDT)|Medication-Diversification-Tool-(MDT)]]
   - [[Complete Example|Generic Module Framework: Complete Example]]
   - [[Running|Generic Module Framework: Running New Modules]]
 - [[Records]]

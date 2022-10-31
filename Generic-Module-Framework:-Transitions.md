@@ -6,6 +6,7 @@ The generic module framework currently supports the following transitions:
 * [Conditional](#conditional)
 * [Complex](#complex)
 * [Table](#table)
+* [TypeOfCare](#typeofcare) **Experimental**
 
 ## Direct
 
@@ -205,4 +206,27 @@ age,gender,state,Lookuptablitis,No_Lookuptablitis
 45-64,F,Massachusetts,0.8,0.2
 64-140,F,Massachusetts,0,1
 ...
+```
+
+## TypeOfCare
+
+**Note - this is an experimental feature!** It is only available on the [virtual-medicine-transition branch](https://github.com/synthetichealth/synthea/tree/virtual-medicine-transition)
+
+`TypeOfCare` transitions are intended to be used to allow different care paths depending on what type of care a patient is likely to seek. The transition has three different possible transitions: `ambulatory`, `emergency` and `telemedicine`.
+
+The transition selected will be a random weighted selection driven by properties in the `src\main\resources\telemedicine_config.json` file. Broadly, transition likelihood is driven by the person's insurance (or lack thereof) and the time in the simulation. The configuration file allows users to specify a year during which telemedicine encounters should start. By default, the `start_year` property is set to `2020` to reflect the rapid increase in the use of telemedicine during the COVID-19 pandemic. It is expected that each of these encounters would offer different care pathways based on their mode. For example, the telemedicine pathway would not include any lab observations.
+
+### Example
+
+The following example demonstrates a state that will randomly transition to a PCP Encounter, Telemedicine Encounter or ED Visit. 
+
+```json
+"Initial": {
+  "type": "Initial",
+  "type_of_care_transition": {
+    "ambulatory": "PCP_Encounter",
+    "telemedicine": "Virtual_Encounter",
+    "emergency": "ED_Encounter"
+  }
+}
 ```

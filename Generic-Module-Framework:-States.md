@@ -264,7 +264,7 @@ The following is an example of an `Encounter` state indicating an ED visit:
 
 ## EncounterEnd
 
-The `EncounterEnd` state type indicates the end of the encounter the patient is currently in, for example when the patient leaves a clinician's office, or is discharged from a hospital. (See also [Encounter#Current Encounter](#currentencounter) for more information on "current encounters".) The time the encounter ended is recorded on the patient's record.
+The `EncounterEnd` state type indicates the end of the encounter the patient is currently in, for example when the patient leaves a clinician's office, or is discharged from a hospital. (See also [Encounter#Current Encounter](#current-encounter) for more information on "current encounters".) The time the encounter ended is recorded on the patient's record.
 
 ### Note on Wellness Encounters
 

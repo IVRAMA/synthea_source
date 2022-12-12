@@ -2,7 +2,7 @@
 
 The Synthea Flexible Exporter a.k.a. "Flexporter" is a utility designed to make it easy to add new fields, values, and resource types to Synthea-generated FHIR, without having to modify the Synthea engine. Primary users of this feature are expected to be Implementation Guide authors and users, electronic clinical quality measure developers and testers, and anyone who needs just a slight tweak to the data exported by Synthea.
 
-As of 2022-07-28, this feature is only available on the `flexporter` branch: https://github.com/synthetichealth/synthea/tree/flexporter
+As of 2022-12-12, this feature is only available on the `flexporter` branch: https://github.com/synthetichealth/synthea/tree/flexporter
 
 ## Approach
 The basic idea of the Flexporter is that users will define a series of transformations to apply to Synthea data. A predefined set of transformations, such as "set field X to value Y" or "create a new resource" is intended to cover the majority of use cases while still remaining easy to use.
@@ -179,6 +179,39 @@ This example deletes the Provenance resource:
  - name: testDeleteResources
    delete_resources:
      - Provenance
+```
+
+#### Execute Script
+If the above options aren't sufficient, the Flexporter allows for executing arbitrary JavaScript code against the Bundle. (The ability to load arbitrary libraries is not [yet] supported)
+
+|           | Field Name     | Type                              | Required | Description                                                                                                                 |
+|-----------|----------------|-----------------------------------|----------|-----------------------------------------------------------------------------------------------------------------------------|
+| :old_key: | execute_script | List                   | Yes      | List of script definitions to execute (in order) |
+|           |                 |                                   |          |                                                                                                                                          |
+| | function | JavaScript code (string) | Yes | Javascript code including the function to be executed. More than one function may be defined in this field at a time |
+| | function_name | string | Yes | Name of the function to be invoked |
+| | apply_to | `"resources"` or `"bundle"` | Yes | Whether the function should be invoked on the "bundle" as a whole, or on the "resources" each individually  |
+
+**Example**:  
+This example executes two scripts. The first adds a dummy profile to the first resource in the Bundle, the second sets the birthDate on any Patient resources in the Bundle to '2022-02-22'.
+
+```yml
+ - name: testExecuteScript
+   execute_script:
+     - apply_to: bundle
+       function_name: apply
+       function: |
+          function apply(bundle) {
+            bundle['entry'][0]['resource']['meta'] = {profile: ['http://example.com/dummy-profile']}
+          }
+     - apply_to: resource
+       function_name: apply2
+       function: |
+         function apply2(resource, bundle) {
+           if (resource.resourceType == 'Patient') {
+             resource.birthDate = '2022-02-22';
+           }
+         }
 ```
 
 ### Value Functions

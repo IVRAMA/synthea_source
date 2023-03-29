@@ -2,7 +2,7 @@
 
 The Synthea Flexible Exporter a.k.a. "Flexporter" is a utility designed to make it easy to add new fields, values, and resource types to Synthea-generated FHIR, without having to modify the Synthea engine. Primary users of this feature are expected to be Implementation Guide authors and users, electronic clinical quality measure developers and testers, and anyone who needs just a slight tweak to the data exported by Synthea.
 
-As of 2022-12-12, this feature is only available on the `flexporter` branch: https://github.com/synthetichealth/synthea/tree/flexporter
+As of 2023-03-29, this feature is not yet merged to master, and only available on the `flexporter` branch: https://github.com/synthetichealth/synthea/tree/flexporter
 
 ## Approach
 The basic idea of the Flexporter is that users will define a series of transformations to apply to Synthea data. A predefined set of transformations, such as "set field X to value Y" or "create a new resource" is intended to cover the majority of use cases while still remaining easy to use.
@@ -118,13 +118,18 @@ This example will set a full coding, with code/system/display, to Patient.marita
 | :old_key: | create_resource | List                              | Yes      | List of resource definitions to create                                                                                                   |
 |           |                 |                                   |          |                                                                                                                                          |
 |           | resourceType    | FHIR resource type                | Yes      | Resource type to create (Patient, Encounter, etc)                                                                                        |
-|           | based_on        | FHIRPath                          | No       | FHIRPath to select resources to base the new created resource off of. (Example use case, create an Appointment based on every Encounter) |
-|           | fields          | List                              | Yes      | List of location/value pairs to set on the created resource                                                                              |
-|           | writeback       | List                              | No       | List of location/value pairs to set on the selected based_on resource                                                                    |
+|           | based_on        | object                            | No       |  |
 |           |                 |                                   |          |                                                                                                                                          |
-|           | location        | FHIRPath                          | Yes      | FHIRPath to the field to set the value on                                                                                                |
-|           | value           | raw value, Value Function, object | Yes      | The value to set on the target, or the function to fetch a value to set on the target                                                    |
-|           | transform       | Value Transformation              | No       | Transformation to apply to the value before setting on the target                                                                        |
+|           | based_on.resource |  FHIRPath                       | No       | FHIRPath to select resources to base the new created resource off of. (Example use case, create an Appointment based on every Encounter)                                                                                                                                                   |
+|           | based_on.module |  GMF Module Name                  | No       | The name of a Synthea Module, where an instance of the current resource will be created for each instance of the patient passing through the state                                                                                                                                                |
+|           | based_on.state |   GMF Module State                 | No       |The state to use as the basis for creating the current resource                                                                                                                                                   |
+|           |                 |                                   |          |                                                                                                                                          |
+|           | fields          | List                              | Yes      | List of location/value pairs to set on the created resource                                                                              |
+|           | writeback       | List (same options as fields)                              | No       | List of location/value pairs to set on the selected based_on resource                                                                    |
+|           |                 |                                   |          |                                                                                                                                          |
+|           | fields.location        | FHIRPath                          | Yes      | FHIRPath to the field to set the value on                                                                                                |
+|           | fields.value           | raw value, Value Function, object | Yes      | The value to set on the target, or the function to fetch a value to set on the target                                                    |
+|           | fields.transform       | Value Transformation              | No       | Transformation to apply to the value before setting on the target                                                                        |
 
 **Example**:   
 This example will create an instance of ServiceRequest for every instance of Procedure, with the following:  
@@ -137,7 +142,8 @@ This example will create an instance of ServiceRequest for every instance of Pro
  - name: testCreateResources_createBasedOn
    create_resource: 
      - resourceType: ServiceRequest
-       based_on: Procedure
+       based_on:
+         resource: Procedure
        fields:
          - location: ServiceRequest.intent
            value: plan

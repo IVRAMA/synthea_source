@@ -76,10 +76,11 @@ appendicitis.json\:\:$['states']['Appendicitis']['distributed_transition'][1]['d
 ```
 
 There's a lot here, and not all of it is necessarily relevant to what we care about. Let's take a look at the module:
-# SCREENSHOT OF APPENDICITIS MODULE HERE
+
+![appendicitis](https://user-images.githubusercontent.com/13512036/230649338-8fdecd95-6f9b-49b8-bc09-1d6cb080d9f1.png)
 
 The outcome of interest that we want here is the prevalence of the Appendicitis condition, so let's see which factors can affect that.
-# SCREENSHOT
+
 Working backwards from the Appendicitis state, there's a 1-3 day Delay, and a number of Symptom states. None of these directly impact prevalence. Next there are four possible Delays that impact when the person gets appendicitis. Technically this does impact prevalence (consider how the lifetime prevalence of a condition might change depending on whether it's more common among children or among the elderly) however we're not going to worry about that detail for now. Let's step a little further back and see the states labeled Male and Female. These states each contain a transition distribution where the patient goes down the appendicitis path, and a transition distribution where the patient goes to Terminal and does not get appendicitis. This is what we were looking for. This corresponds to the following 4 lines in the override file, and we can ignore the rest:
 ```
 appendicitis.json\:\:$['states']['Male']['distributed_transition'][0]['distribution'] = 0.086

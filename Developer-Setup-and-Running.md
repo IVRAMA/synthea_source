@@ -4,7 +4,7 @@ These instructions are intended for those wishing to examine the Synthea source 
 
 ## Prerequisites
  - Git
- - Java 11 or newer (select JDK, not JRE install)
+ - [Java 11](https://www.oracle.com/java/technologies/downloads/#java11) or newer (select JDK, not JRE install)
 
 To copy the repository locally and install the necessary dependencies, open a terminal window and run the following commands:
 

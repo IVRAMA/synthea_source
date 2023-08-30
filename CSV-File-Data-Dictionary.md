@@ -271,6 +271,7 @@ Data Dictionary information for each CSV table follows below.
 | | City | String | `true` | Patient's address city. |
 | | State | String | `true` | Patient's address state. |
 | | County | String | `false` | Patient's address county. |
+| | FIPS County Code | String | `false` | Patient's FIPS county code. |
 | | Zip | String | `false` | Patient's zip code. |
 | | Lat | Numeric | `false` | Latitude of Patient's address. |
 | | Lon | Numeric | `false` | Longitude of Patient's address. |

@@ -38,6 +38,7 @@
   - [[Symptoms Export]]
   - [[JSON Export]]
   - [[BFD RIF Export]]
+  - [[Custom Exporters]]
   - [OMOP](https://github.com/OHDSI/ETL-Synthea)
   - [[Recreating a Dataset]]
 - [[Claims, Payers, and Insurance|Claims,-Payers,-and-Insurance]]

@@ -98,4 +98,5 @@ There are three basic approaches to getting data focused on a single condition (
     - A [Keep Module](https://github.com/synthetichealth/synthea/wiki/Keep-Patients-Module) is a specialized type of Synthea module, used to filter patients out of the simulation. ("Only keep patients matching these criteria.") Keep Modules are constructed using the module builder, which allows for arbitrarily complex logic. Eg. "Keep patients with an active condition of diabetes", "keep patients with an observed HbA1c > 6.5", "Keep patients with one of the following 3 allergies", etc...
 2. Post-process the data to filter to only data of interest
     - Synthea does not provide a built-in filtering capability, but using other scripting languages such as Python make it easy to read in patient data and filter (or otherwise post-process) the data however you like
-3. Only run the module of interest. We mention this only to point out that we strongly recommend against it for various reasons.
+3. Only run the module of interest. 
+    - Do not do this. We mention this option only to point out that we strongly recommend against it for multiple reasons.

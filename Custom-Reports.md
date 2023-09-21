@@ -1,16 +1,18 @@
+(The internal H2 database and Custom Report feature have been removed from Synthea for performance reasons. This page is left for historical reference only)
+
 Synthea allows for the creation of custom reports each time a population is generated, using the `CustomSqlReport` class. This class uses the internal H2 data store to run arbitrary SQL queries against. These queries are defined in a configurable SQL file, and the results are exported in CSV format to `./output/reports/`. Currently only SELECT statements are allowed in the SQL.
 
 The Synthea DataStore uses an H2 database under the hood, so any queries must be valid H2-style syntax.
 See [H2 Database Functions](http://www.h2database.com/html/functions.html) for more information on what functions are available.
 
-## Configuration Settings
+# Configuration Settings
  - `generate.database_type` : REQUIRED: Set to `in-memory` or `file` to enable the database against which the queries will be run
  - `exporter.custom_report` : Set to `true` to enable the custom reports. Defaults to `false`.
  - `exporter.custom_report_queries_file` : Set this to the location of an SQL file (relative to `src/main/resources`) containing queries to run at each population generation.  Defaults to `custom_queries.sql`  (aka `src/main/resources/custom_queries.sql`)
 
 
 
-## Available Database Tables
+# Available Database Tables
 (see also `src/main/java/org/mitre/synthea/datastore/DataStore.java` for more information on how these tables are populated)
 
 
@@ -134,7 +136,7 @@ CREATE TABLE IF NOT EXISTS UTILIZATION
 CREATE TABLE IF NOT EXISTS UTILIZATION_DETAIL 
  (provider_id varchar, year int, category varchar, value int)
 ```
-## Sample Queries
+# Sample Queries
 (Note: these queries have been formatted for readability. Currently the report generator requires that all queries be contained on a single line.)
 
 #### Sample Query 1: select everything from the "person" table.

@@ -1,12 +1,20 @@
 ## Table of Contents 
+- [I am not a programmer, how do I get data?](#i-am-not-a-programmer-how-do-i-get-data)
 - [Does Synthea have data about ___ ?](#does-synthea-have-data-about-___-)
 - [Does Synthea have data in format ___ ?](#does-synthea-have-data-in-format-___-)
 - [Does Synthea have data for region ___ ?](#does-synthea-have-data-for-region-___-)
 - [How can I generate data for the entire US?](#how-can-i-generate-data-for-the-entire-us)
 - [How do I use Synthea to produce data for my FHIR Implementation Guide?](#how-do-i-use-synthea-to-produce-data-for-my-fhir-implementation-guide)
 - [How do I get only data for a certain condition of interest?](#how-do-i-get-only-data-for-a-certain-condition-of-interest)
+- [I created a module, why isn't the condition showing up in output?](#i-created-a-module-why-isnt-the-condition-showing-up-in-output)
 
 (Note to wiki editors: use https://github.com/jonschlinkert/markdown-toc for updating this ToC if you add/change several items)
+
+## I am not a programmer, how do I get data?
+The easiest option to get sample data is to our pre-generated data. A number of general purpose datasets are available for download at https://synthea.mitre.org/downloads . 
+
+Even if you have limited to no development experience, the [[Basic Setup and Running]] of Synthea is intended to be easy to get started. Customization options are limited but if you don't have very specific needs, this is a good place to get started.
+
 
 ## Does Synthea have data about ___ ?
 Synthea includes data representing the progression and treatment of the most common diseases and conditions, but by no means does Synthea include every known disease.
@@ -124,3 +132,29 @@ There are three basic approaches to getting data focused on a single condition (
     - Synthea does not provide a built-in filtering capability, but using other scripting languages such as Python make it easy to read in patient data and filter (or otherwise post-process) the data however you like
 3. Only run the module of interest. 
     - Do not do this. We mention this option only to point out that we strongly recommend against it for many reasons.
+
+## I created a module, why isn't the condition showing up in output?
+First, make sure the module is actually loaded by confirming it is in the `src/main/resources/modules` directory, not a subdirectory, and that the filename shows up in the list of modules loaded at startup.
+
+Assuming it is loaded and you still don't see the results in output, this is a common issue for first-time module creators. There are a few possible reasons the entry might not appear:
+
+#### 1. The Condition was never diagnosed
+
+Consider a simple module that looks like this:  
+![image](https://github.com/synthetichealth/synthea/assets/13512036/7496fd8c-9d64-4c76-9454-455291c760f3)
+
+This Examplitis condition will never appear on a record because it is not diagnosed. Every ConditionOnset must either be between an Encounter and EncounterEnd state, or specify a "Target Encounter" where it will be diagnosed. 
+
+
+#### 2. The entry is old and not "active" so was filtered out
+Synthea simulates and generates each patient's entire life history, but by default only active conditions and the last 10 years of history are kept in the output.  This number is configurable via the `exporter.years_of_history` setting; to keep the entire record change this to `0` though note this will likely result in extremely large files. See the [[Common Configuration]] page for instructions on changing settings.
+
+The other important factor to note is that patients start at the Initial state in every module at birth and immediately progress to the next state, so if the first state after Initial is the ConditionOnset, that condition is being onset instantly at birth. Example:
+
+Unless that's intentional, you will likely want to use a combination of `Guard` and `Delay` states and distributed or conditional transitions to affect the ages and prevalence that patients acquire the condition.
+
+
+#### 3. The entry is rare or not hit until later in life
+Another possibility is that, if you are using guards or delays or distributions to control when patients hit the state of interest, it's possible that everything is working correctly but you haven't run enough patients to hit it yet. By default Synthea generates a population matching the age distribution of the selected region, so if your condition can only acquired at a high age, most generated patients will not have gone through that state yet.
+
+In cases like this, consider specifying a target age range with the `-a` command line argument (for example `-a 18-55` will produce only patients in the age range 18-55), or by specifying a [Keep Module](https://github.com/synthetichealth/synthea/wiki/Keep-Patients-Module) defining the output criteria you are looking for.

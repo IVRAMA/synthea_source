@@ -12,13 +12,12 @@ You can read our first academic paper here: https://doi.org/10.1093/jamia/ocx079
 
 #### We are actively looking for project contributors and maintainers! 
 
-If you are new to open source, please check out [github's guide to contributing](https://guides.github.com/activities/contributing-to-open-source/), otherwise please start contributing by:
+To contribute code, including bug-fixes, please follow the [fork-and-pull-request model](https://docs.github.com/en/get-started/quickstart/contributing-to-projects); other ways to contribute include:
 
 * [Reviewing Modules](https://github.com/synthetichealth/synthea/wiki/Module-Gallery)
 * [Answering Questions](https://github.com/synthetichealth/synthea/wiki/Contributing)
 * Contributing disease modules; we prefer that new contributions come in the form of [generic modules](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework)
 * [Creating Issues](https://github.com/synthetichealth/synthea/issues/new)
-* Forking our repos and issuing pull requests
 * Picking up issues or items from our [Project Board](https://github.com/synthetichealth/synthea/projects/1)
 * Editing our Wiki
 

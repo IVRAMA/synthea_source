@@ -35,8 +35,7 @@ name: Flexporter Mapping
 
 # applicability determines whether this mapping applies to a given file.
 # for now the assumption is 1 file = 1 synthea patient bundle.
-# NOT YET IMPLEMENTED
-# Eventually this should be a FHIRPath which should return a "truthy" value if the mapping applies
+# this should be a FHIRPath which should return a "truthy" value if the mapping applies
 applicability: true
 
 # actions is a list of Action objects. see below for details

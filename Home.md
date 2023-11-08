@@ -21,7 +21,7 @@ To contribute code, including bug-fixes, please follow the [fork-and-pull-reques
 * Picking up issues or items from our [Project Board](https://github.com/synthetichealth/synthea/projects/1)
 * Editing our Wiki
 
-## Currently Supported Diseases
+## Currently Supported Diseases - test
 
 Synthea currently has over 90 different modules which have expanded beyond the original "_Two Top Tens_" that the project started with (see the table below). Please see the [Module Builder](https://synthetichealth.github.io/module-builder/) to browse the currently supported disease modules.
 

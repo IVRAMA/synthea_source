@@ -10,8 +10,8 @@ The basic process is as follows:
   iv. Run the candidate against the "keep patients" module, if the final state is called "Keep" then the candidate patient will be kept and exported, and this "slot" is filled. If the final state is anything else, the candidate will be discarded, and the process will loop back to step 2.ii.  
   v. If Synthea loops over 1000 attempts and fails to generate a patient for the given demographics, it will abort and leave that slot empty. The resulting number of patients in the final population will be decreased by 1. (For instance if 100 patients were requested, now only 99 will be exported)
 
-⚠️ IMPORTANT ⚠️
-It is very easy to build a "keep module" that only keeps impossible patients. (For instance, no patient under the age of 18 can get diabetes in synthea. Trying to generating a population with ages 1-100 where every patient has diabetes will never finish, because if it tries to generate a patient under 18 it will never succeed and keep looping forever as it tries with a different seed. To successfully generate a dataset of "only diabetes", make sure the age range is at least 18+)
+> [!IMPORTANT]
+> It is very easy to build a "keep module" that only keeps impossible patients. (For instance, no patient under the age of 18 can get diabetes in synthea. Trying to generating a population with ages 1-100 where every patient has diabetes will never finish, because if it tries to generate a patient under 18 it will never succeed and keep looping forever as it tries with a different seed. To successfully generate a dataset of "only diabetes", make sure the age range is at least 18+)
 Use at your own risk. Make sure the demographics settings that you are using align with the patient characteristics you are expecting.
 
 Note also that this uses a reduced version of the module framework to run through the module. The "keep module" should primarily include Initial, Terminal, and Simple states, with transitions using whatever logic is needed to select patients. Use of other state types may produce unexpected results.

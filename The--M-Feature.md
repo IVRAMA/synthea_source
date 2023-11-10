@@ -1,10 +1,8 @@
-# ⚠️ DO NOT USE THE `-m` FEATURE UNLESS YOU ARE DEBUGGING SYNTHEA ⚠️ 
-
-## :warning: `-m` restricts modules. This will break modules, because many of them have dependencies.
-## :warning: `-m` does NOT load dependencies. It is an explicit restriction.
-
-## If you use this feature, please do not write to us or submit an issue asking why it did not work. It did work. Just not the way you intended.
-
+> [!WARNING]
+> - :warning: DO NOT USE THE `-m` FEATURE UNLESS YOU ARE DEBUGGING SYNTHEA
+> - :warning: `-m` restricts modules. This will break modules, because many of them have dependencies.
+> - :warning: `-m` does NOT load dependencies. It is an explicit restriction.
+> - :warning: If you use this feature, please do not write to us or submit an issue asking why it did not work. It did work. Just not the way you intended.
 
 We may remove this from Synthea.
 

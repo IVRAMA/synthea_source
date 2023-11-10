@@ -2,6 +2,7 @@
 - [[Getting Started]]
   - [[Basic Setup and Running]]
   - [[Developer Setup and Running]]
+  - [[Running in the Cloud with AWS]]
   - [[Common Configuration]]
   - [[Embedding]]
 - [[Default Demographic Data]]

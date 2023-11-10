@@ -29,7 +29,7 @@ These instructions are intended for those just wishing to run Synthea on [Amazon
 2. In the navigation bar, choose the name of the currently displayed Region. Then choose the Region to which you want to switch.
 
 ### Deploying CloudFormation Template
-1. You can download the [CloudFormation](https://github.com/synthea/blob/master/config/aws/CloudFormation.yaml) template for this solution before deploying it.
+1. You can download the [CloudFormation](https://github.com/synthetichealth/synthea/blob/master/config/aws/CloudFormation.yaml) template for this solution before deploying it.
 2. Open the [AWS CloudFormation](https://console.aws.amazon.com/cloudformation).
 3. Choose **Create Stack**, select *With new resources (standard)* from the menu option.
 4. Under **Prerequisite - Prepare template** section:

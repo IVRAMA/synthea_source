@@ -230,7 +230,25 @@ This example executes two scripts. The first adds a dummy profile to the first r
 | `randomCode`   | ValueSet URL                        | Pick a random code from the target ValueSet                                                              |
 
 
-Basic naming scheme here is "set" and "get" refer to a particular resource, (ie, the current one, or the resource a new one is being based on) and "find" refers to searching the entire bundle.
+Basic naming scheme here is "set" and "get" refer to a particular resource, (ie, the current one, or the resource a new one is being based on) and "find" refers to searching the entire bundle. The syntax for value functions is `function([argument1,argument2,...])` where arguments are included without quotes.
+
+#### Examples
+
+```yaml
+ -  create_resource: 
+     - resourceType: ServiceRequest
+       based_on: 
+         resource: Procedure
+       fields:
+         - location: ServiceRequest.intent
+           value: plan
+         - location: ServiceRequest.encounter.reference
+           value: $getField([Procedure.encounter.reference])
+         - location: ServiceRequest.subject.reference
+           value: $findRef([Patient])
+         - location: ServiceRequest.code.coding
+           value: $randomCode([http://hl7.org/fhir/us/mcode/ValueSet/mcode-laterality-vs])
+```
 
 ### Value Transforms
 

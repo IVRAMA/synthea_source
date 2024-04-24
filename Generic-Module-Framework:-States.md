@@ -1423,7 +1423,7 @@ The following is an example of a `SetAttribute` state that sets the value of the
 The following is an example of a `SetAttribute` state that clears the `"number_of_children"` `attribute`:
 
 ```json
-'Clear_Number_Of_Children": {
+"Clear_Number_Of_Children": {
   "type": "SetAttribute",
   "attribute": "number_of_children"
 }

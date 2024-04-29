@@ -259,6 +259,7 @@ Data Dictionary information for each CSV table follows below.
 | | Passport | String | `false` | Patient Passport identifier. |
 | | Prefix | String | `false` | Name prefix, such as `Mr.`, `Mrs.`, `Dr.`, etc. |
 | | First | String | `true` | First name of the patient. |
+| | Middle | String | `false` | Middle name of the patient. |
 | | Last | String | `true` | Last or surname of the patient. |
 | | Suffix | String | `false` | Name suffix, such as `PhD`, `MD`, `JD`, etc. |
 | | Maiden | String | `false` | Maiden name of the patient. |

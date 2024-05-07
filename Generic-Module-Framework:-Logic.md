@@ -4,7 +4,7 @@ The `Guard` state, `conditional_transition`, and `complex_transition` use condit
 * [Gender](#gender), [Socioeconomic Status](#socioeconomic-status), [Race](#race)
 * [Age](#age), [Date](#date)
 * [Symptom](#symptom), [Observation](#observation), [Vital Sign](#vital-sign)
-* [Active Condition](#active-condition), [Active Medication](#active-medication), [Active CarePlan](#active-careplan)
+* [Active Condition](#active-allergy), [Active Condition](#active-condition), [Active Medication](#active-medication), [Active CarePlan](#active-careplan)
 * [Attribute](#attribute), [PriorState](#priorstate)
 * [And](#and), [Or](#or), [Not](#not)
 * [At Least](#at-least), [At Most](#at-most)
@@ -260,6 +260,43 @@ The following `Vital Sign` condition will return `true` if the patient's Systoli
   },
 ```
 
+## Active Allergy
+
+The `Active Allergy` condition type tests if a patient has an active allergy.
+
+### Supported Properties
+
+| Attribute | Type | Description |
+|:----------|:-----|:------------|
+| `condition_type` | `string` | Must be `"Active Allergy"`. |
+| `codes` or `referenced_by_attribute` | `[]` or `string` | **(choice)** Must be either a list of [RxNorm codes](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-Primitive-Types#rxnorm-codes) or an `attribute` referencing an allergy. |
+
+### Examples
+
+The following `Active Allergy` condition will return `true` if the patient currently has an active allergy to Penicillin:
+
+```json
+{
+  "condition_type": "Active Allergy",
+  "codes": [
+    {
+      "system": "RxNorm",
+      "code": "7984",
+      "display": "Penicillin V"
+    }
+  ]
+}
+```
+
+The following `Active Allergy` condition will return `true` if the allergy referenced by the attribute `"penicillin_allergy"` on the patient is currently active. In other words, if any allergy has started and is stored in the attribute `"penicillin_allergy"`, this condition will return `true`:
+
+```json
+{
+  "condition_type" : "Active Allergy",
+  "referenced_by_attribute" : "penicillin_allergy"
+}
+```
+
 ## Active Condition
 
 The `Active Condition` condition type tests whether a given condition is currently diagnosed and active on the patient. 
@@ -303,7 +340,7 @@ The following `Active Condition` condition will return `true` if the condition r
 
 ## Active Medication
 
-The `Active Medication` condition type tests wheter a given medication is currently prescribed and active for the patient.
+The `Active Medication` condition type tests whether a given medication is currently prescribed and active for the patient.
 
 ### Supported Properties
 

@@ -29,6 +29,7 @@ For those using the [developer setup](https://github.com/synthetichealth/synthea
 | `exporter.ccda.export` | `true`/`false` | `false` | Change this setting to `true` to enable exporting patients in CCDA format. |
 | `exporter.fhir.export` | `true`/`false` | `true` | Change this setting to `false` to disable exporting patients in FHIR R4 format. |
 | `exporter.fhir.use_us_core_ig` | `true`/`false` | `false` | US Core Implementation Guide for FHIR R4 |
+| `exporter.fhir.us_core_version` | version number | `5.0.1` | Version of the US Core IG to use, if enabled above. See [[HL7 FHIR]] for list of supported versions |
 | `exporter.fhir_stu3.export` | `true`/`false` | `false` | Change this setting to `true` to enable exporting patients in FHIR STU3 format. |
 | `exporter.fhir_dstu2.export` | `true`/`false` | `false` | Change this setting to `true` to enable exporting patients in FHIR DSTU2 format. |
 | `exporter.hospital.fhir.export` | `true`/`false` | `true` | Change this setting to `false` to disable exporting hospital information in FHIR R4 format. |

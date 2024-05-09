@@ -21,7 +21,7 @@ Currently supported FHIR Resources:
 - `Practitioner`
 - `Procedure`
 
-Resources only supported with R4 and US Core:
+Resources only supported with R4 and when US Core is enabled:
 - `CareTeam`
 - `Device`
 - `DiagnosticReport` (for clinical notes)
@@ -30,6 +30,12 @@ Resources only supported with R4 and US Core:
 - `Medication`
 - `PractitionerRole`
 - `Provenance`
+
+Supported versions of US Core:
+- 6.1.0
+- 5.0.1 (R5)
+- 4.0.0 (R4)
+- 3.1.1 (R3)
 
 ### Configuring FHIR
 
@@ -44,8 +50,10 @@ exporter.fhir.transaction_bundle = true
 # if bulk_data 'true' ndjson bulk format is exported
 # else if 'false' (default) normal FHIR bundles are exported
 exporter.fhir.bulk_data = false
-# Use the US Core R4 Implementation Guide
+# Whether or not resources should conform to the US Core Implementation Guide
 exporter.fhir.use_us_core_ig = false
+# Which version of the US Core IG to conform to (See list of supported versions above)
+exporter.fhir.us_core_version = 5.0.1
 # Use Standard Health Record (SHR) extensions for STU3?
 exporter.fhir.use_shr_extensions = false
 # Exporting FHIR DSTU2

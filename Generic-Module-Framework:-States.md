@@ -145,7 +145,7 @@ Synthea generation occurs in time steps; the default time step is 7 days.  This 
 ### Supported Properties
 
 | Attribute | GMF Version | Type | Description |
-|:----------|:-----|:------------|
+|:----------|:------------|:-----|:------------|
 | `type` | All | `string` | Must be `"Delay"`. |
 | `exact` or `range` | 1 | `{}` |**(choice)**  Must be either an `exact` delay or a `range` delay. |
 | `distribution` | 2 | `{}` |**(choice)**  Structure dependent on `kind`. |
@@ -171,7 +171,7 @@ The exact delay will be chosen randomly from the specified range as a real numbe
 ##### `distribution` (v2 only):
 
 | Attribute | Type | Kind | Description |
-|:----------|:-----|:------------|
+|:----------|:-----|:-----|:------------|
 | `kind` | `string` | * | One of 'EXACT', 'GAUSSIAN', 'UNIFORM', 'EXPONENTIAL' |
 | `value` | `numeric` | `EXACT` | The time to delay of `unit`. |
 | `mean` | `numeric` | `GAUSSIAN` or `EXPONENTIAL` | The mean time to delay of `unit`. |

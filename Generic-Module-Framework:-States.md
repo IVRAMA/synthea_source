@@ -144,19 +144,21 @@ Synthea generation occurs in time steps; the default time step is 7 days.  This 
 
 ### Supported Properties
 
-| Attribute | Type | Description |
+| Attribute | GMF Version | Type | Description |
 |:----------|:-----|:------------|
-| `type` | `string` | Must be `"Delay"`. |
-| `exact` or `range` | `{}` |**(choice)**  Must be either an `exact` delay or a `range` delay. |
+| `type` | All | `string` | Must be `"Delay"`. |
+| `exact` or `range` | 1 | `{}` |**(choice)**  Must be either an `exact` delay or a `range` delay. |
+| `distribution` | 2 | `{}` |**(choice)**  Structure dependent on `kind`. |
+| `unit` | 2 | `string` | The unit of time, e.g. `"days"`. Must be a valid [unit of time](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-Basics#units). |
 
-##### `exact`:
+##### `exact` (v1 only):
 
 | Attribute | Type | Description |
 |:----------|:-----|:------------|
 | `quantity` | `numeric` | The number of `unit`. |
 | `unit` | `string` | The unit of time, e.g. `"days"`. Must be a valid [unit of time](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-Basics#units).|
 
-##### `range`:
+##### `range` (v1 only):
 
 | Attribute | Type | Description |
 |:----------|:-----|:------------|
@@ -165,6 +167,19 @@ Synthea generation occurs in time steps; the default time step is 7 days.  This 
 | `unit` | `string` | The unit of time, e.g. `"days"`. Must be a valid [unit of time](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-Basics#units).|
 
 The exact delay will be chosen randomly from the specified range as a real number, using a uniform distribution. For example, if the unit of time selected is `years`, Synthea will _not_ produce delays in year increments; instead, it will select a random date/time within the specified range, regardless of the units in which the range is specified.
+
+##### `distribution` (v2 only):
+
+| Attribute | Type | Kind | Description |
+|:----------|:-----|:------------|
+| `kind` | `string` | * | One of 'EXACT', 'GAUSSIAN', 'UNIFORM', 'EXPONENTIAL' |
+| `value` | `numeric` | `EXACT` | The time to delay of `unit`. |
+| `mean` | `numeric` | `GAUSSIAN` or `EXPONENTIAL` | The mean time to delay of `unit`. |
+| `standardDeviation` | `numeric` | `GAUSSIAN` | The standard deviation around the `mean`. |
+| `min` | `numeric` | `GAUSSIAN` | The minimum time to delay of `unit`. |
+| `max` | `numeric` | `GAUSSIAN ` | The maximum time to delay of `unit`. |
+| `low` | `numeric` | `UNIFORM` | The lowest (inclusive) number of `unit`. |
+| `high` | `numeric` | `UNIFORM` | The greatest (inclusive) number of `unit`. |
 
 ### Examples
 

@@ -834,7 +834,7 @@ The `Procedure` also supports identifying a previous `ConditionOnset` or an attr
 | `reason` | All | `string` | **(optional)** Either an `"attribute"` or a `"State_Name"` referencing a<br/>_previous_ `ConditionOnset` state. |
 | `codes` | All | `[]` | One or more codes that describe the Procedure. Must be valid [SNOMED codes](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework%3A-Basics#snomed-codes). |
 | `duration` | v1 | `{}` | **(optional)** The length of the procedure, as a range with unit. |
-| `distribution` | v2 | `{}` | **(optional)** The length of the procedure. See https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework:-States#distribution-v2-only |
+| `distribution` | v2 | `{}` | **(optional)** The length of the procedure. See [Distribution Definition](https://github.com/synthetichealth/synthea/wiki/Generic-Module-Framework:-States#distribution-v2-only) |
 | `unit` | v2 | `{}` | **(optional, required if `distribution`)** The unit of time measurement as 'years', 'months', 'weeks', 'days', 'hours', 'minutes', or 'seconds' |
 
 ##### `duration`:

@@ -21,7 +21,7 @@ The Flexporter can also run standalone to post-process FHIR Bundles.
 ./run_flexporter -fm mapping_file -s source_fhir [-ig ig_folder]
 ```
 
-https://github.com/synthetichealth/synthea/blob/flexporter/src/main/java/RunFlexporter.java
+https://github.com/synthetichealth/synthea/blob/master/src/main/java/RunFlexporter.java
 
 ## Mapping File
 
@@ -70,7 +70,7 @@ actions:
 
 ### Actions
 
-https://github.com/synthetichealth/synthea/blob/flexporter/src/main/java/org/mitre/synthea/export/flexporter/Actions.java 
+https://github.com/synthetichealth/synthea/blob/master/src/main/java/org/mitre/synthea/export/flexporter/Actions.java
 
 Actions are driven by a key property name on the object. 
 (technical note: this is because the YML library doesn't support discriminators like GSON does for JSON, think like how state types get mapped into a different class by type)
@@ -278,7 +278,7 @@ Basic naming scheme here is "set" and "get" refer to a particular resource, (ie,
 
 ### Value Transforms
 
-https://github.com/synthetichealth/synthea/blob/flexporter/src/main/java/org/mitre/synthea/export/flexporter/ValueTransforms.java
+https://github.com/synthetichealth/synthea/blob/master/src/main/java/org/mitre/synthea/export/flexporter/ValueTransforms.java
 
 | Function     | Description                                                                                                                                                                             |
 |--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -345,6 +345,6 @@ actions:
 ## Technical Notes
 At the core of the flexporter is the CustomFHIRPathResourceGeneratorR4 class - this is based on a community contribution within HAPI which we've added some additional functionality to.
 It does some magic using HAPI's internal reflection (on top of Java reflection), so it can be a bear to wrap your head around. Debugging and stepping through examples makes it easier.
-https://github.com/synthetichealth/synthea/blob/flexporter/src/main/java/org/mitre/synthea/export/flexporter/CustomFHIRPathResourceGeneratorR4.java
+https://github.com/synthetichealth/synthea/blob/master/src/main/java/org/mitre/synthea/export/flexporter/CustomFHIRPathResourceGeneratorR4.java
 
 

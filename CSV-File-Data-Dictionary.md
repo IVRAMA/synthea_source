@@ -61,8 +61,8 @@ Data Dictionary information for each CSV table follows below.
 | :old_key: | Encounter | UUID | `true` | Foreign key to the Encounter when the care plan was initiated. |
 | | Code | String | `true` | Code from SNOMED-CT |
 | | Description | String | `true` | Description of the care plan. |
-| | ReasonCode | String | `true` | Diagnosis code from SNOMED-CT that this care plan addresses. |
-| | ReasonDescription | String | `true` | Description of the reason code. |
+| | ReasonCode | String | `false` | Diagnosis code from SNOMED-CT that this care plan addresses. |
+| | ReasonDescription | String | `false` | Description of the reason code. |
 
 # Claims
 | | Column Name | Data Type | Required? | Description |
@@ -143,6 +143,7 @@ Data Dictionary information for each CSV table follows below.
 | | Stop | Date (`YYYY-MM-DD`) | `false` | The date the condition resolved, if applicable. |
 | :old_key: | Patient | UUID | `true` | Foreign key to the Patient. |
 | :old_key: | Encounter | UUID | `true` | Foreign key to the Encounter when the condition was diagnosed. |
+| | System | String | `true` | Specifies the code system, typically SNOMED |
 | | Code | String | `true` | Diagnosis code from SNOMED-CT |
 | | Description | String | `true` | Description of the condition. |
 
@@ -229,7 +230,7 @@ Data Dictionary information for each CSV table follows below.
 | | Category | String | `false` | Observation category. |
 | | Code | String | `true` | Observation or Lab code from LOINC |
 | | Description | String | `true` | Description of the observation or lab. |
-| | Value | String | `true` | The recorded value of the observation. |
+| | Value | String | `true` | The recorded value of the observation. Often numeric, but some values can be verbose, for example, multiple-choice questionnaire responses. |
 | | Units | String | `false` | The units of measure for the value. |
 | | Type | String | `true` | The datatype of `Value`: `text` or `numeric` |
 
@@ -244,7 +245,7 @@ Data Dictionary information for each CSV table follows below.
 | | Zip | String | `false` | Street address zip or postal code. |
 | | Lat | Numeric | `false` | Latitude of Organization's address. |
 | | Lon | Numeric | `false` | Longitude of Organization's address. |
-| | Phone | String | `false` | Organization's phone number. |
+| | Phone | String | `false` | Organization's phone number. Sometimes multiple numbers. |
 | | Revenue | Numeric | `true` | The monetary revenue of the organization during the entire simulation. |
 | | Utilization | Numeric | `true` | The number of Encounters performed by this Organization. |
 
@@ -297,6 +298,7 @@ Data Dictionary information for each CSV table follows below.
 |-|-------------|-----------|-----------|-------------|
 | :key: | Id | UUID | `true` | Primary key of the Payer (e.g. Insurance). |
 | | Name | String | `true` | Name of the Payer. |
+| | Ownership | String | `false` | Typically `Government` or `Private`. |
 | | Address | String | `false` | Payer's street address without commas or newlines. |
 | | City | String | `false` | Street address city. |
 | | State_Headquartered | String | `false` | Street address state abbreviation. |
@@ -324,6 +326,7 @@ Data Dictionary information for each CSV table follows below.
 | | Stop | iso8601 UTC Date (`yyyy-MM-dd'T'HH:mm'Z'`) | `false` | The date and time the procedure was completed, if applicable. 
 | :old_key: | Patient | UUID | `true` | Foreign key to the Patient. |
 | :old_key: | Encounter | UUID | `true` | Foreign key to the Encounter where the procedure was performed. 
+| | System | String | `true` | Terminology system for the Code, typically SNOMED-CT. | 
 | | Code | String | `true` | Procedure code from SNOMED-CT |
 | | Description | String | `true` | Description of the procedure. |
 | | Base_Cost | Numeric | `true` | The line item cost of the procedure. |
@@ -344,7 +347,8 @@ Data Dictionary information for each CSV table follows below.
 | | Zip | String | `false` | Street address zip or postal code. |
 | | Lat | Numeric | `false` | Latitude of Provider's address. |
 | | Lon | Numeric | `false` | Longitude of Provider's address. |
-| | Utilization | Numeric | `true` | The number of Encounter's performed by this provider. |
+| | Encounters | Numeric | `true` | The number of Encounters performed by this provider. |
+| | Procedures | Numeric | `true` | The number of Procedures performed by this provider. |
 
 # Supplies
 | | Column Name | Data Type | Required? | Description |

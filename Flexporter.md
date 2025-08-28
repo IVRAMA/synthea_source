@@ -4,7 +4,7 @@
 The Synthea Flexible Exporter a.k.a. "Flexporter" is a utility designed to make it easy to add new fields, values, and resource types to Synthea-generated FHIR, without having to modify the Synthea engine. Primary users of this feature are expected to be Implementation Guide authors and users, electronic clinical quality measure developers and testers, and anyone who needs just a slight tweak to the data exported by Synthea.
 
 ## Approach
-The basic idea of the Flexporter is that users will define a series of transformations to apply to Synthea data. A predefined set of transformations, such as "set field X to value Y" or "create a new resource" is intended to cover the majority of use cases while still remaining easy to use.
+The basic idea of the Flexporter is that users can create a "mapping file" that contains a series of transformations to apply to Synthea data. A predefined set of transformations, such as "set field X to value Y" or "create a new resource" is intended to cover the majority of use cases while still remaining easy to use.
 
 ## Usage
 
@@ -25,7 +25,7 @@ https://github.com/synthetichealth/synthea/blob/flexporter/src/main/java/RunFlex
 
 ## Mapping File
 
-The format of the mapping file is as follows:
+Mapping files are written in YAML, with the following top-level fields:
 
 ```yml
 ---
@@ -36,6 +36,31 @@ name: Flexporter Mapping
 # for now the assumption is 1 file = 1 synthea patient bundle.
 # this should be a FHIRPath which should return a "truthy" value if the mapping applies
 applicability: true
+
+# variables (optional) allow for defining variables to be used in FHIRPath expressions, 
+# for example the `primaryCancerConditionCodes` variable defined as a list below may be referenced elsewhere with the FHIRPath expression
+# `Condition.code.coding.where($this.code in %primaryCancerConditionCodes)`
+# Variables may be of any YAML type.
+variables:
+  primaryCancerConditionCodes:
+    - '188151006' # Malignant neoplasm of central part of female breast (disorder)
+    - '254837009' # Malignant neoplasm of breast (disorder) (B)
+    - '93761005' # Primary malignant neoplasm of colon (C)
+
+# customValueSets (optional) allow for defining ValueSets within the mapping file itself. ValueSets defined here will be loaded into Synthea at startup and can be referenced by URL anywhere in Synthea that a ValueSet is used. 
+# A primary intent for this is to make it easier to load simple valuesets without having to configure Synthea to point to a terminology server. 
+# The format of a customValueSet is the YAML equivalent of a FHIR R4 ValueSet: https://hl7.org/fhir/R4/valueset.html
+customValueSets:
+ - url: http://example.org/encounterType
+   compose:
+     include:
+       - system: http://terminology.hl7.org/CodeSystem/encounter-type
+         concept:
+           - code: ADMS
+             display: Annual diabetes mellitus screening
+           - code: OKI
+             display: Outpatient Kenacort injection
+
 
 # actions is a list of Action objects. see below for details
 actions:
@@ -227,7 +252,7 @@ This example executes two scripts. The first adds a dummy profile to the first r
 | `setRef`       |                                     | Create a reference to the current resource                                                               |
 | `findRef`      | FHIRPath pointing to resource       | Find a reference to another resource in the bundle                                                       |
 | `getAttribute` | Attribute key                       | Read value from a Synthea attribute. Note this can only be used when running in Synthea, not standalone. |
-| `randomCode`   | ValueSet URL                        | Pick a random code from the target ValueSet                                                              |
+| `randomCode`   | ValueSet URL, return type           | Pick a random code from the target ValueSet. Return type can be "code" to return a string, "Coding" to return a Coding (ie {system, code, display}), or "CodeableConcept" to return a CodeableConcept. Default if unspecified is Coding |
 
 
 Basic naming scheme here is "set" and "get" refer to a particular resource, (ie, the current one, or the resource a new one is being based on) and "find" refers to searching the entire bundle. The syntax for value functions is `function([argument1,argument2,...])` where arguments are included without quotes.

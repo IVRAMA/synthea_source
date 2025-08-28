@@ -153,6 +153,7 @@ This example will set a full coding, with code/system/display, to Patient.marita
 |           | fields.location        | FHIRPath                          | Yes      | FHIRPath to the field to set the value on                                                                                                |
 |           | fields.value           | raw value, Value Function, object | Yes      | The value to set on the target, or the function to fetch a value to set on the target                                                    |
 |           | fields.transform       | Value Transformation              | No       | Transformation to apply to the value before setting on the target                                                                        |
+|           | fields.if              | Boolean-valued FHIRPath             | No       | Logical test to decide whether this field should be set |
 
 **Example**:   
 This example will create an instance of ServiceRequest for every instance of Procedure, with the following:  

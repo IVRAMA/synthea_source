@@ -11,6 +11,7 @@
 - [How do I use Synthea to produce data for my FHIR Implementation Guide?](#how-do-i-use-synthea-to-produce-data-for-my-fhir-implementation-guide)
 - [How do I get only data for a certain condition of interest?](#how-do-i-get-only-data-for-a-certain-condition-of-interest)
 - [I created a module, why isn't the condition showing up in output?](#i-created-a-module-why-isnt-the-condition-showing-up-in-output)
+- [Is there a preferred citation for Synthea?](#is-there-a-preferred-citation-for-synthea)
 
 (Note to wiki editors: use https://github.com/jonschlinkert/markdown-toc for updating this ToC if you add/change several items)
 
@@ -189,3 +190,9 @@ Unless that's intentional, you will likely want to use a combination of `Guard` 
 Another possibility is that, if you are using guards or delays or distributions to control when patients hit the state of interest, it's possible that everything is working correctly but you haven't run enough patients to hit it yet. By default Synthea generates a population matching the age distribution of the selected region, so if your condition can only acquired at a high age, most generated patients will not have gone through that state yet.
 
 In cases like this, consider specifying a target age range with the `-a` command line argument (for example `-a 18-55` will produce only patients in the age range 18-55), or by specifying a [Keep Module](https://github.com/synthetichealth/synthea/wiki/Keep-Patients-Module) defining the output criteria you are looking for.
+
+## Is there a preferred citation for Synthea?
+
+Yes. Citation URL: https://academic.oup.com/jamia/article/25/3/230/4098271
+
+> Walonoski, J., Kramer, M., Nichols, J., Quina, A., Moesel, C., Hall, D., Duffett, C., Dube, K., Gallagher, T., & McLachlan, S. (2018). Synthea: An approach, method, and software mechanism for generating synthetic patients and the synthetic electronic health care record. Journal of the American Medical Informatics Association: JAMIA, 25(3), 230–238. https://doi.org/10.1093/jamia/ocx079

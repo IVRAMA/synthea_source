@@ -1,6 +1,6 @@
 The BFD RIF exporter produces files that conform to the following specifications:
 
-- [RIF Layout and FHIR Mapping](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/bfd-model/bfd-model-rif/src/main/java/gov/cms/bfd/model/rif/rif-layout-and-fhir-mapping.xlsx) defines each file type and the fields contained within it
+- [RIF Layout and FHIR Mapping](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/bfd-model/bfd-model-rif/src/main/java/gov/cms/bfd/model/rif/rif-layout-and-fhir-mapping.xlsx) `(404 - page not found)` defines each file type and the fields contained within it
 - [CODEBOOK: Medicare Beneficiary Summary File (MBSF) Base with Medicare Part A, B, C, and D](https://www2.ccwdata.org/documents/10280/19022436/codebook-mbsf-abcd.pdf)  defines each of the data dictionaries and the included code values used in the beneficiary file
 - [CODEBOOK: Medicare Fee For Service (FFS) Claims](https://www2.ccwdata.org/documents/10280/19022436/codebook-ffs-claims.pdf)  defines each of the data dictionaries and the included code values used in the claim files
 - [CODEBOOK: Medicare Part D Event (PDE)/Drug Characteristics](https://www2.ccwdata.org/documents/10280/19022436/codebook-pde.pdf)  defines each of the data dictionaries and the included code values used in the Part D claim file

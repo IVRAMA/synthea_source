@@ -5,8 +5,6 @@ To export CSV, edit `./src/main/resources/synthea.properties` and change this se
 ```properties
 exporter.csv.export = true
 ```
-allergies.csv.export = true
-carefree.csv.export = true
 
 After running Synthea, the CSV exporter will create these files:
 
